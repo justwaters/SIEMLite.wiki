@@ -1,0 +1,27 @@
+# Configuration
+
+
+
+Each flag can also be set with an environment variable named `SIEMLITE_` plus the flag name in capitals with `_` for
+`-` (e.g. `SIEMLITE_GEOIP_CITY`). A flag on the command line wins. `SIEMLITE_INTEL_FEED` takes several feeds separated
+by spaces.
+
+| Flag | Default | Meaning |
+|---|---|---|
+| `-addr` | `localhost:8443` | HTTPS listen address |
+| `-db` | `siemlite.db` | SQLite database path; events go in a folder beside it named after it (`siemlite-events`) |
+| `-retention-days` | `30` | Delete events older than this many days (checked daily; whole days are deleted as files) |
+| `-tls-cert`, `-tls-key` | `<db dir>/siemlite.crt`, `.key` | Certificate and key; a self-signed pair is generated if both are missing |
+| `-tls-hosts` | | Extra DNS names or IPs for a generated certificate |
+| `-syslog-udp`, `-syslog-tcp`, `-syslog-tls` | | Syslog listen addresses, e.g. `:514`, `:514`, `:6514` (each off when empty) |
+| `-syslog-allow` | loopback and private networks | Comma-separated IPs/CIDRs allowed to send syslog |
+| `-geoip-city` | | MaxMind or DB-IP City/Country `.mmdb` |
+| `-geoip-asn` | | MaxMind or DB-IP ASN `.mmdb` |
+| `-intel-feed` | | Threat intel feed as `name=https://url`; repeat for several |
+| `-intel-refresh` | `6h` | How often to re-download feeds |
+| `-ai-url` | | Ollama server for AI parser help, e.g. `http://ollama:11434` (off when empty) |
+| `-ai-model` | `qwen2.5-coder:3b` | Model for AI parser help; downloaded on first start if missing |
+| `-backup-dir` | `<db dir>/backups` | Folder for database backups |
+| `-update-check` | `true` | Check GitHub for new releases and offer updates on the System page |
+
+`siemlite version` prints the version.

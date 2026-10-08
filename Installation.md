@@ -1,0 +1,94 @@
+# Installation
+
+Two ways to run SIEMLite: a prebuilt binary (or built from source), or Docker. The web UI is built into the binary, so there is nothing else to install.
+
+## Run the binary
+
+Download a prebuilt binary for Linux, macOS or Windows (x86-64 or ARM64) from the
+[latest release](https://github.com/justwaters/SIEMLite/releases/latest), check it against `SHA256SUMS`, unpack it and run
+`./siemlite`. Or build it yourself (requires Go):
+
+```sh
+git clone https://github.com/justwaters/SIEMLite.git
+cd SIEMLite
+go build -o siemlite .
+./siemlite
+```
+
+On first start SIEMLite creates `siemlite.db` (users, sources, rules, alerts and settings) and a `siemlite-events`
+folder for the events, generates `siemlite.crt` / `siemlite.key`, and creates an `admin` user
+with a random password that is printed **once**. Copy it. Open <https://localhost:8443> and sign in; your browser will
+warn about the self-signed certificate unless you trust `siemlite.crt` or supply your own with `-tls-cert` / `-tls-key`.
+
+Nothing to look at yet? Run the log generator next to it, which SIEMLite sets up on first start: `loggen -eps 10`
+sends ten realistic test events a second, attacks included. See [Test logs](Test-Logs).
+
+## Run with Docker
+
+The web UI is built into the binary, so this is a single container. Every release is published as an image for x86-64
+and ARM64: set `SIEMLITE_IMAGE=ghcr.io/justwaters/siemlite:v0.9.1` in `.env` and run `docker compose pull && docker compose up -d`.
+Or build from the checkout, and deploy and upgrade with one command:
+
+```sh
+git clone https://github.com/justwaters/SIEMLite.git && cd SIEMLite
+cp .env.example .env        # optional: ports, certificate names, GeoIP, feeds, retention
+git pull && docker compose up -d --build
+docker compose logs siemlite | grep -A1 'username: admin'   # the admin password, printed on first start
+```
+
+The password is printed only by the first container. Rebuilding replaces the container and its logs, so if you
+missed it, set a new one: `docker compose exec siemlite siemlite users passwd -username admin`.
+
+- The database and certificate live in the `siemlite-data` volume, so rebuilds and upgrades keep every event,
+  account and key. `docker compose down` keeps the volume; `docker compose down -v` deletes it.
+- Ports: HTTPS on 8443, syslog on 514 (UDP and TCP) and syslog over TLS on 6514. Change the host ports in `.env`.
+- Settings: every server flag can be set in `.env` as `SIEMLITE_<FLAG>`, e.g. `SIEMLITE_RETENTION_DAYS=90`
+  for `-retention-days`. `.env.example` lists the useful ones.
+- Set `SIEMLITE_TLS_HOSTS` to the names or IPs people use to reach the server **before the first start**: the
+  certificate is generated once. To regenerate it later, delete it from the volume and restart (the image has no
+  shell, so use a throwaway container; the volume is named after the checkout folder):
+  `docker run --rm -v siemlite_siemlite-data:/data alpine rm /data/siemlite.crt /data/siemlite.key && docker compose restart`.
+  To trust the certificate on a client, copy it out with `docker compose cp siemlite:/data/siemlite.crt .`.
+- GeoIP: put the `.mmdb` files in `./geoip/` and set `SIEMLITE_GEOIP_CITY=/geoip/GeoLite2-City.mmdb` (and `_ASN`).
+- Management commands run inside the container:
+  `docker compose exec siemlite siemlite users create -username alice -role standard`, and the same for `keys`
+  and `intel`. To import a feed file, pipe it in: `docker compose exec -T siemlite siemlite intel import -source x -file - < iocs.txt`.
+- Syslog senders keep their real IP through Docker's port mapping, so `-syslog-allow` works. The exception is a
+  sender on the Docker host itself, which appears as the Docker network's gateway address.
+- The image is about 25 MB, has no shell, and runs as an unprivileged user. Docker restarts it if `/health` stops
+  answering.
+
+## Upgrading
+
+SIEMLite upgrades its database automatically on first start. On the System page you can [update in place](Backups-and-Updates#updates) for plain-binary installs. Under Docker, pull the new image. Notes for each older version:
+
+### From v0.8
+
+Each day file is upgraded once, when the server (or a command) first opens it: the stored line
+becomes the event's message and the search index is rebuilt over the parsed event, which can take a little while on a
+large history. Original lines from before the upgrade are removed about 24 hours later, like any other. Backups made
+before the upgrade can still be restored; backups made after it can't be restored by 0.8.
+
+### From v0.7 or earlier
+
+Sample data is gone: its events, alerts and source are deleted, and the [log
+generator](Test-Logs) takes its place. Events move from `siemlite.db` into one file per day in the background after the
+first start (the log shows progress, and a restart resumes where it stopped). Search, the dashboard and alerts work
+throughout. When it finishes, `siemlite.db` shrinks to just users, sources, rules, alerts and settings. Make a backup
+first if you like; backups made by 0.8 can't be restored by 0.7.
+
+### From v0.4
+
+The database is upgraded automatically and keeps every event. API keys become access token
+sources and keep working; analysts become Standard users who can see every source. Everyone is signed out once
+during the upgrade. Events stored before it have no source except sample data.
+
+### From v0.2
+
+the database is upgraded automatically on first start and keeps every event. Events stored
+before the upgrade have no source, host or enrichment.
+
+### From v0.1
+
+Read and admin API keys no longer exist and are revoked on first start. Sign in with the
+`admin` account created for you (or create users with `siemlite users create`). Write keys keep working.

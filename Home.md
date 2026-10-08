@@ -1,1 +1,33 @@
-Welcome to the SIEMLite wiki!
+# SIEMLite wiki
+
+SIEMLite is a lightweight, embedded SIEM in a single Go binary. It collects logs over HTTPS or syslog, normalizes them to the [OCSF](https://schema.ocsf.io/) event model, stores them in SQLite (one file per day) and gives you full-text search through a built-in web UI and a small JSON API.
+
+This wiki is the full documentation. The [README](https://github.com/justwaters/SIEMLite) has the short version. Current release: **[latest](https://github.com/justwaters/SIEMLite/releases/latest)**.
+
+## Start here
+
+- **[Installation](Installation)**: run the binary or Docker, first sign-in, upgrading from older versions.
+- **[The web UI](Web-UI)**: a tour of every page.
+- **[Sending logs](Sending-Logs)**: apps over HTTPS, syslog devices, and the command line.
+
+## Using SIEMLite
+
+- [Sources and tokens](Sources-and-Tokens): who is sending, and how to disable or delete them.
+- [Parsers](Parsers): teach SIEMLite how to read a source's lines, with optional local AI help.
+- [Search](Search): query syntax and what is searchable.
+- [Alerts](Alerts) and the [Audit log](Audit-Log).
+- [GeoIP and ASN](GeoIP-and-ASN) and [Threat intel](Threat-Intel): event enrichment.
+- [Users and security](Users-and-Security).
+- [Backups and updates](Backups-and-Updates).
+- [Test logs (loggen)](Test-Logs): realistic sample logs, attacks included.
+
+## Reference
+
+- [Configuration](Configuration): every flag and environment variable.
+- [API reference](API-Reference)
+- [Troubleshooting](Troubleshooting)
+- [Architecture](Architecture), [Performance](Performance) and [Development](Development)
+
+## License
+
+AGPL-3.0. See the [license](https://github.com/justwaters/SIEMLite/blob/main/LICENSE).
