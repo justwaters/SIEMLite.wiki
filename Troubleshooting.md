@@ -49,9 +49,20 @@ Search covers the parsed event (message, program, host, user, addresses and pars
 
 ## An update or restore didn't work
 
-- The **Update and restart** button only appears for a plain-binary install that can write to its own folder. Under Docker, pull the new image.
+- The **Update and restart** button appears for a plain-binary install that can write to its own folder, and for Docker (the update is saved in the data volume). If SIEMLite can't write where it needs to, the card says so and shows the command to pull the new image. See [Backups and updates](Backups-and-Updates#updates).
 - Failed downloads or checksum mismatches change nothing.
 - Backups from newer versions are refused by older ones. Make a backup before updating if you may want to go back. See [Backups and updates](Backups-and-Updates).
+
+## The test email fails
+
+The message is the mail server's own answer. The usual causes:
+
+- **Couldn't connect**: the server name or port is wrong, or a firewall blocks it. Use 587 with STARTTLS, 465 with TLS, or 25 with no encryption.
+- **The server doesn't offer STARTTLS**: choose TLS or no encryption, or check the port.
+- **The secure connection failed**: the certificate doesn't verify. Fix the name or certificate, or tick **Accept any certificate** for a self-signed one.
+- **The server rejected the login**: check the username and password. Many providers need an app password, or a login that is allowed to send mail.
+- **The server refused the sender**: the **Send from** address must be one the server lets that login send as.
+- **"Enter the password again"** appears after changing the server or login, or after restoring a backup onto another server. See [Email](Email).
 
 ## Still stuck
 

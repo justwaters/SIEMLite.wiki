@@ -26,7 +26,7 @@ sends ten realistic test events a second, attacks included. See [Test logs](Test
 ## Run with Docker
 
 The web UI is built into the binary, so this is a single container. Every release is published as an image for x86-64
-and ARM64: set `SIEMLITE_IMAGE=ghcr.io/justwaters/siemlite:v0.9.1` in `.env` and run `docker compose pull && docker compose up -d`.
+and ARM64: set `SIEMLITE_IMAGE=ghcr.io/justwaters/siemlite:v0.10` in `.env` and run `docker compose pull && docker compose up -d`.
 Or build from the checkout, and deploy and upgrade with one command:
 
 ```sh
@@ -60,7 +60,7 @@ missed it, set a new one: `docker compose exec siemlite siemlite users passwd -u
 
 ## Upgrading
 
-SIEMLite upgrades its database automatically on first start. On the System page you can [update in place](Backups-and-Updates#updates) for plain-binary installs. Under Docker, pull the new image. Notes for each older version:
+SIEMLite upgrades its database automatically on first start. On the System page you can [update in place](Backups-and-Updates#updates), for a plain binary and for Docker (where the update is saved in the data volume). You can also pull or rebuild the image: `docker compose pull && docker compose up -d`, or `git pull && docker compose up -d --build`. Notes for each older version:
 
 ### From v0.8
 

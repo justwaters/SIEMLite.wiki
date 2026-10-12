@@ -18,6 +18,7 @@ This wiki is the full documentation. The [README](https://github.com/justwaters/
 - [Alerts](Alerts) and the [Audit log](Audit-Log).
 - [GeoIP and ASN](GeoIP-and-ASN) and [Threat intel](Threat-Intel): event enrichment.
 - [Users and security](Users-and-Security).
+- [Email](Email): the mail server SIEMLite sends through.
 - [Backups and updates](Backups-and-Updates).
 - [Test logs (loggen)](Test-Logs): realistic sample logs, attacks included.
 
