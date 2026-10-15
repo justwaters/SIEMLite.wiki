@@ -9,6 +9,7 @@ This wiki is the full documentation. The [README](https://github.com/justwaters/
 - **[Installation](Installation)**: run the binary or Docker, first sign-in, upgrading from older versions.
 - **[The web UI](Web-UI)**: a tour of every page.
 - **[Sending logs](Sending-Logs)**: apps over HTTPS, syslog devices, and the command line.
+- **[Run on the internet](Run-On-The-Internet)**: Caddy and a Let's Encrypt certificate for your domain.
 
 ## Using SIEMLite
 
@@ -18,6 +19,8 @@ This wiki is the full documentation. The [README](https://github.com/justwaters/
 - [Alerts](Alerts) and the [Audit log](Audit-Log).
 - [GeoIP and ASN](GeoIP-and-ASN) and [Threat intel](Threat-Intel): event enrichment.
 - [Users and security](Users-and-Security).
+- [Integrations](Integrations): the services SIEMLite connects to.
+- [Sign in with Microsoft](Sign-In-With-Microsoft): let an Entra group sign in with their work accounts.
 - [Email](Email): the mail server SIEMLite sends through.
 - [Backups and updates](Backups-and-Updates).
 - [Test logs (loggen)](Test-Logs): realistic sample logs, attacks included.

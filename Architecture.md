@@ -1,7 +1,5 @@
 # Architecture
 
-
-
 ```
 clients ──HTTPS + token──▶ api ───────┐
 devices ──syslog UDP/TCP/TLS──▶ syslogd ┴─▶ enrich (GeoIP, threat intel) ─▶ ingest worker pool ─▶ batched transactions,

@@ -1,7 +1,5 @@
 # Threat intel
 
-
-
 SIEMLite checks every event against a list of indicators: IP addresses, CIDR ranges, domains (which also match
 subdomains) and MD5/SHA-1/SHA-256 hashes. It looks at the source and destination IPs and at IPv4 addresses, domain
 names and hashes anywhere in the raw log. A hit marks the event as a threat (red bar and **INTEL** badge in the UI,

@@ -64,6 +64,28 @@ The message is the mail server's own answer. The usual causes:
 - **The server refused the sender**: the **Send from** address must be one the server lets that login send as.
 - **"Enter the password again"** appears after changing the server or login, or after restoring a backup onto another server. See [Email](Email).
 
+## Caddy doesn't get a certificate
+
+`docker compose logs caddy` says why. The usual causes:
+
+- **The name doesn't point here**: its DNS (an A or AAAA record) must point at this server's public address. The System page's **Web address** section shows what the name resolves to.
+- **Ports 80 or 443 aren't reachable from the internet**: Let's Encrypt connects to one of them. Check the firewall and any port forwarding.
+- **It isn't the domain SIEMLite is set to**: Caddy only gets certificates for the domain on the System page (or `SIEMLITE_DOMAIN`), and refuses others.
+- **Too many attempts**: Let's Encrypt limits how often it issues for one name. Keep the `caddy-data` volume, so rebuilds reuse the certificate.
+
+See [Run on the internet](Run-On-The-Internet).
+
+## Sign in with Microsoft doesn't work
+
+The sign-in page shows a short reason, and the server log has the detail.
+
+- **"Isn't in the group"**: add the person to the Entra access group (nested groups count).
+- **"An account with your name already exists"**: a local account has the same name. SIEMLite won't link them; rename or delete the local account.
+- **Test connection says Graph refused the request**: give the app the `GroupMember.Read.All` application permission and grant admin consent.
+- **Microsoft says the redirect URI doesn't match**: copy the Redirect URL from the card into the app registration exactly; the SIEMLite address on the card must be the address people use.
+
+See [Sign in with Microsoft](Sign-In-With-Microsoft).
+
 ## Still stuck
 
 Check the server log, `GET /health` (details when signed in), and the [audit log](Audit-Log), then [open an issue](https://github.com/justwaters/SIEMLite/issues).

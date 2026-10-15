@@ -1,7 +1,5 @@
 # Sources and tokens
 
-
-
 Every event belongs to a source: an **access token** an application sends with, the **Syslog** listener, **Added in
 the UI** (logs pasted or uploaded on the Sources page) or **INTERNAL** (SIEMLite's own audit log). Each shows when it
 was last used, so you can see which are active, and each (except INTERNAL) can have a parser, or be set to Automatic or None. A new install also has a

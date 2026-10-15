@@ -1,7 +1,5 @@
 # Search
 
-
-
 Sign in to the UI and search from the Dashboard or the Database. Searching is for signed-in users only; access tokens
 are refused. Standard users limited to some sources only ever see events from those sources.
 The search API uses the same browser session (an `HttpOnly` cookie), so it is meant for the UI rather than scripts.

@@ -1,6 +1,6 @@
 # The web UI
 
-Sign in at `https://<your-server>:8443`. Admins see every page; standard users see the Dashboard, Database and (unless limited to some sources) Alerts.
+Sign in at your SIEMLite address. Admins see every page; standard users see the Dashboard, Database and (unless limited to some sources) Alerts.
 
 - **Dashboard**: a search field and the last 24 hours, 7 days or 30 days at a glance: events, threat intel matches,
   high-severity events, events over time, severity, busiest sources and the IPs on threat lists. Type a search and press
@@ -14,6 +14,7 @@ Sign in at `https://<your-server>:8443`. Admins see every page; standard users s
 - **Users** (admins): add people, set their role, limit what they can see, change passwords.
 - **Sources** (admins): add sources (each gets an access token and ready-to-paste code), see when each source last sent logs, choose how each source's lines are read (Automatic, None or a parser), add logs by hand, and enable, disable or delete a token (Manage).
 - **Parsers** (admins): build, upload, export and edit parsers.
-- **System** (admins): the version and whether a newer release is out (with an update button), the mail server SIEMLite sends email through, database size and uptime, and backups: create, schedule, download, upload, restore and delete.
+- **Integrations** (admins): connect SIEMLite to other services. Each integration is a card you set up and then turn on or off: email, and sign-in with Microsoft Entra ID.
+- **System** (admins): the version and whether a newer release is out (with an update button), the web address Caddy serves it on, database size and uptime, and backups: create, schedule, download, upload, restore and delete.
 
 The light and dark themes can follow your system or be set from the menu. Fonts are bundled in the binary, so the UI never contacts a font service.

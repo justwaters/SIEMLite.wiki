@@ -1,7 +1,5 @@
 # Test logs (loggen)
 
-
-
 `loggen` (in [`cmd/loggen`](https://github.com/justwaters/SIEMLite/blob/main/cmd/loggen/main.go)) sends random, realistic test logs at a steady rate, for trying SIEMLite
 out or load-testing it. It describes a small company: a firewall, two web servers, an SSH bastion, VPN, DNS, a database,
 mail, backups and workstation antivirus, with attacks mixed in (SSH brute force, port scans, malware calling home and

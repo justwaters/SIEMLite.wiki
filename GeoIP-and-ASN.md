@@ -1,7 +1,5 @@
 # GeoIP and ASN
 
-
-
 Give SIEMLite a MaxMind-format database and every public source and destination IP gets a country, city,
 coordinates and autonomous system as it is stored:
 

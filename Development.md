@@ -1,7 +1,5 @@
 # Development
 
-
-
 ```sh
 go test -race ./...                                   # everything below except load and fuzzing
 SIEMLITE_LOAD=small go test ./loadtest -run Load -v   # load tests: ci (~1 min), small (~6 min), or hard with SIEMLITE_LOAD_FOR=5m, 30m or 2h

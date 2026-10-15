@@ -1,7 +1,5 @@
 # Alerts
 
-
-
 A rule counts matching events and raises an alert when there are enough of them within a time window. Matching events
 can be narrowed by a search (the same syntax as the Database), a minimum severity, threat intel matches and a source,
 and counted separately for each source address, destination address, user or host. The alert engine checks new events

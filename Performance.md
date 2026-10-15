@@ -1,7 +1,5 @@
 # Performance
 
-
-
 Measured with the load tests in [`loadtest`](https://github.com/justwaters/SIEMLite/blob/main/loadtest/doc.go) (`SIEMLITE_LOAD=hard`) on one small machine: an AMD Ryzen
 Embedded R2544 (4 cores, 8 threads), 14 GB of memory and an SSD, with the database on that SSD. Each figure is the 95th
 percentile with many clients working at once.

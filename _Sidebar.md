@@ -4,6 +4,7 @@
 - [Installation](Installation)
 - [The web UI](Web-UI)
 - [Sending logs](Sending-Logs)
+- [Run on the internet](Run-On-The-Internet)
 
 **Using SIEMLite**
 - [Sources and tokens](Sources-and-Tokens)
@@ -14,6 +15,8 @@
 - [GeoIP and ASN](GeoIP-and-ASN)
 - [Threat intel](Threat-Intel)
 - [Users and security](Users-and-Security)
+- [Integrations](Integrations)
+- [Sign in with Microsoft](Sign-In-With-Microsoft)
 - [Email](Email)
 - [Backups and updates](Backups-and-Updates)
 - [Test logs](Test-Logs)

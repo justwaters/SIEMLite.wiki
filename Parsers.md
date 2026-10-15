@@ -1,7 +1,5 @@
 # Parsers
 
-
-
 A parser tells SIEMLite how to read one source's lines: where the time, IPs, user and severity are, and which other
 values to keep. Choose how a source's lines are read on the Sources page:
 

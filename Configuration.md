@@ -1,7 +1,5 @@
 # Configuration
 
-
-
 Each flag can also be set with an environment variable named `SIEMLITE_` plus the flag name in capitals with `_` for
 `-` (e.g. `SIEMLITE_GEOIP_CITY`). A flag on the command line wins. `SIEMLITE_INTEL_FEED` takes several feeds separated
 by spaces.
@@ -9,6 +7,9 @@ by spaces.
 | Flag | Default | Meaning |
 |---|---|---|
 | `-addr` | `localhost:8443` | HTTPS listen address |
+| `-http-addr` | | Plain-HTTP listen address for a reverse proxy that does the HTTPS, such as Caddy (off when empty). Never publish it |
+| `-domain` | | The public domain Caddy serves SIEMLite on, until one is set on the System page (`SIEMLITE_DOMAIN`) |
+| `-trusted-proxies` | | Reverse proxies whose `X-Forwarded-For` is believed: addresses, networks or host names, e.g. `caddy`. With it set, the `-http-addr` port refuses everyone else |
 | `-db` | `siemlite.db` | SQLite database path; events go in a folder beside it named after it (`siemlite-events`) |
 | `-retention-days` | `30` | Delete events older than this many days (checked daily; whole days are deleted as files) |
 | `-tls-cert`, `-tls-key` | `<db dir>/siemlite.crt`, `.key` | Certificate and key; a self-signed pair is generated if both are missing |

@@ -1,7 +1,5 @@
 # Backups and updates
 
-
-
 ## Backups
 
 On the **System** page, choose **Create backup now**, or set automatic backups to run every 6 hours, every day or every
@@ -10,7 +8,7 @@ parsers, rules, alerts and settings), made while SIEMLite keeps running and logg
 
 - **Restore**: SIEMLite checks the backup, saves the current database as a "Before a restore" backup, restarts, and
   comes back with the backup in place, usually within seconds. To undo, restore the "Before a restore" backup.
-  Backups from older versions are upgraded as they open; backups from newer versions are refused. A saved [email](Email) password is in the backup encrypted, and the key is not, so enter it again after restoring onto a different server. Version 0.7 and
+  Backups from older versions are upgraded as they open; backups from newer versions are refused. Version 0.7 and
   earlier can't restore backups made by 0.8 or later.
 - **Download** a backup to keep a copy off the server, and **Upload** one (a `.tar.gz`, a `.db.gz` from before version
   0.8, or a `.db` file) to move SIEMLite to

@@ -1,7 +1,5 @@
 # Audit log
 
-
-
 SIEMLite records what people do in it as events from the built-in **INTERNAL** source: sign-ins, failed and blocked
 sign-ins, sign-outs, changes to users, sources, parsers and rules, alerts acknowledged or closed, and backups created, downloaded, uploaded, restored or deleted. Command-line changes are recorded too, as "command line
 (user)". Each event names who did it and from which address, and has an `action` field such as `signin.failed` or

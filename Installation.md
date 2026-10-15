@@ -1,6 +1,6 @@
 # Installation
 
-Two ways to run SIEMLite: a prebuilt binary (or built from source), or Docker. The web UI is built into the binary, so there is nothing else to install.
+Three ways to run SIEMLite: a prebuilt binary (or built from source), Docker, or Docker on the internet behind Caddy. The web UI is built into the binary, so there is nothing else to install.
 
 ## Run the binary
 
@@ -26,7 +26,7 @@ sends ten realistic test events a second, attacks included. See [Test logs](Test
 ## Run with Docker
 
 The web UI is built into the binary, so this is a single container. Every release is published as an image for x86-64
-and ARM64: set `SIEMLITE_IMAGE=ghcr.io/justwaters/siemlite:v0.10` in `.env` and run `docker compose pull && docker compose up -d`.
+and ARM64: set `SIEMLITE_IMAGE=ghcr.io/justwaters/siemlite:v0.14` in `.env` and run `docker compose pull && docker compose up -d`.
 Or build from the checkout, and deploy and upgrade with one command:
 
 ```sh
@@ -58,9 +58,13 @@ missed it, set a new one: `docker compose exec siemlite siemlite users passwd -u
 - The image is about 25 MB, has no shell, and runs as an unprivileged user. Docker restarts it if `/health` stops
   answering.
 
+## Run on the internet
+
+To serve SIEMLite on a public domain with a Let's Encrypt certificate, see [Run on the internet](Run-On-The-Internet).
+
 ## Upgrading
 
-SIEMLite upgrades its database automatically on first start. On the System page you can [update in place](Backups-and-Updates#updates), for a plain binary and for Docker (where the update is saved in the data volume). You can also pull or rebuild the image: `docker compose pull && docker compose up -d`, or `git pull && docker compose up -d --build`. Notes for each older version:
+SIEMLite upgrades its database automatically on first start. On the System page you can [update in place](Backups-and-Updates#updates), for a plain binary and for Docker. You can also pull or rebuild the image: `docker compose pull && docker compose up -d`, or `git pull && docker compose up -d --build`. Notes for each older version:
 
 ### From v0.8
 
@@ -85,7 +89,7 @@ during the upgrade. Events stored before it have no source except sample data.
 
 ### From v0.2
 
-the database is upgraded automatically on first start and keeps every event. Events stored
+The database is upgraded automatically on first start and keeps every event. Events stored
 before the upgrade have no source, host or enrichment.
 
 ### From v0.1
