@@ -1,6 +1,6 @@
 # Installation
 
-Three ways to run SIEMLite: a prebuilt binary (or built from source), Docker, or Docker on the internet behind Caddy. The web UI is built into the binary, so there is nothing else to install.
+Two ways to run SIEMLite: a prebuilt binary (or built from source), or Docker. Either can run on the internet with a Let's Encrypt certificate. The web UI is built into the binary, so there is nothing else to install.
 
 ## Run the binary
 
@@ -26,7 +26,7 @@ sends ten realistic test events a second, attacks included. See [Test logs](Test
 ## Run with Docker
 
 The web UI is built into the binary, so this is a single container. Every release is published as an image for x86-64
-and ARM64: set `SIEMLITE_IMAGE=ghcr.io/justwaters/siemlite:v0.14` in `.env` and run `docker compose pull && docker compose up -d`.
+and ARM64: set `SIEMLITE_IMAGE=ghcr.io/justwaters/siemlite:v0.16` in `.env` and run `docker compose pull && docker compose up -d`.
 Or build from the checkout, and deploy and upgrade with one command:
 
 ```sh
@@ -60,7 +60,7 @@ missed it, set a new one: `docker compose exec siemlite siemlite users passwd -u
 
 ## Run on the internet
 
-To serve SIEMLite on a public domain with a Let's Encrypt certificate, see [Run on the internet](Run-On-The-Internet).
+To serve SIEMLite on a public domain with a trusted certificate from Let's Encrypt, see [Run on the internet](Run-On-The-Internet).
 
 ## Upgrading
 

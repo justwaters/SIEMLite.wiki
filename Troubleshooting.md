@@ -64,16 +64,22 @@ The message is the mail server's own answer. The usual causes:
 - **The server refused the sender**: the **Send from** address must be one the server lets that login send as.
 - **"Enter the password again"** appears after changing the server or login, or after restoring a backup onto another server. See [Email](Email).
 
-## Caddy doesn't get a certificate
+## Let's Encrypt doesn't issue a certificate
 
-`docker compose logs caddy` says why. The usual causes:
+The **HTTPS certificate** section of the System page says why, and **Check this address** tests the same path Let's Encrypt uses. Meanwhile the site stays reachable by IP address or LAN name with the self-signed certificate. The usual causes:
 
-- **The name doesn't point here**: its DNS (an A or AAAA record) must point at this server's public address. The System page's **Web address** section shows what the name resolves to.
-- **Ports 80 or 443 aren't reachable from the internet**: Let's Encrypt connects to one of them. Check the firewall and any port forwarding.
-- **It isn't the domain SIEMLite is set to**: Caddy only gets certificates for the domain on the System page (or `SIEMLITE_DOMAIN`), and refuses others.
-- **Too many attempts**: Let's Encrypt limits how often it issues for one name. Keep the `caddy-data` volume, so rebuilds reuse the certificate.
+- **The name doesn't point here**: its DNS (an A or AAAA record) must point at this server's public address. The section shows what the name resolves to.
+- **Port 443 isn't reachable from the internet**, or isn't forwarded to SIEMLite. With Docker, publish it with `SIEMLITE_HTTPS_PORT=443`. Let's Encrypt only checks port 443 (there's no port-80 option here).
+- **Too many attempts**: Let's Encrypt limits how often it issues for one name. Keep the `acme` folder next to the database (`/data/acme` with Docker), so restarts and rebuilds reuse the certificate. To experiment, use its staging server with `-acme-directory`.
+- **The check fails but Let's Encrypt might still work**: some routers don't let a server reach its own public address. Try saving anyway; the status shows the real result.
 
 See [Run on the internet](Run-On-The-Internet).
+
+## Can't change your password
+
+- **"The current password is wrong"**: and after several wrong tries you're locked out for a while, as with signing in.
+- **No password form on the Account page**: the account belongs to Microsoft Entra ID; its password is managed by your organization.
+- **Forgotten**: an admin can set a new one on the Users page, or run `siemlite users passwd -username <name>`.
 
 ## Sign in with Microsoft doesn't work
 

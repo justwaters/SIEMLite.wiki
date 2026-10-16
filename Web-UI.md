@@ -15,6 +15,8 @@ Sign in at your SIEMLite address. Admins see every page; standard users see the 
 - **Sources** (admins): add sources (each gets an access token and ready-to-paste code), see when each source last sent logs, choose how each source's lines are read (Automatic, None or a parser), add logs by hand, and enable, disable or delete a token (Manage).
 - **Parsers** (admins): build, upload, export and edit parsers.
 - **Integrations** (admins): connect SIEMLite to other services. Each integration is a card you set up and then turn on or off: email, and sign-in with Microsoft Entra ID.
-- **System** (admins): the version and whether a newer release is out (with an update button), the web address Caddy serves it on, database size and uptime, and backups: create, schedule, download, upload, restore and delete.
+- **System** (admins): the version and whether a newer release is out (with an update button), the HTTPS certificate (self-signed or Let's Encrypt), database size and uptime, and backups: create, schedule, download, upload, restore and delete.
+- **Account** (everyone; select your name at the bottom of the sidebar): your role and what it lets you see, the theme (System, Light
+  or Dark), signing out, and how you sign in: a local password, which you can change here, or Microsoft Entra ID.
 
 The light and dark themes can follow your system or be set from the menu. Fonts are bundled in the binary, so the UI never contacts a font service.

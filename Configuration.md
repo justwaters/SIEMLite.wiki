@@ -7,9 +7,12 @@ by spaces.
 | Flag | Default | Meaning |
 |---|---|---|
 | `-addr` | `localhost:8443` | HTTPS listen address |
-| `-http-addr` | | Plain-HTTP listen address for a reverse proxy that does the HTTPS, such as Caddy (off when empty). Never publish it |
-| `-domain` | | The public domain Caddy serves SIEMLite on, until one is set on the System page (`SIEMLITE_DOMAIN`) |
-| `-trusted-proxies` | | Reverse proxies whose `X-Forwarded-For` is believed: addresses, networks or host names, e.g. `caddy`. With it set, the `-http-addr` port refuses everyone else |
+| `-tls-mode` | `self-signed` | `self-signed` (or the `-tls-cert` files), or `letsencrypt` for `-domain`; the System page takes precedence |
+| `-domain` | | The domain to get a Let's Encrypt certificate for; port 443 must reach SIEMLite |
+| `-acme-directory` | Let's Encrypt | Another ACME server, such as Let's Encrypt's staging server for testing |
+| `-acme-ca-root` | | A CA certificate (PEM file) to trust when talking to the ACME server, for a private ACME CA |
+| `-http-addr` | | Plain-HTTP listen address for your own reverse proxy that does the HTTPS (off when empty). Never publish it |
+| `-trusted-proxies` | | Reverse proxies whose `X-Forwarded-For` is believed: addresses, networks or host names, e.g. `proxy`. With it set, the `-http-addr` port refuses everyone else |
 | `-db` | `siemlite.db` | SQLite database path; events go in a folder beside it named after it (`siemlite-events`) |
 | `-retention-days` | `30` | Delete events older than this many days (checked daily; whole days are deleted as files) |
 | `-tls-cert`, `-tls-key` | `<db dir>/siemlite.crt`, `.key` | Certificate and key; a self-signed pair is generated if both are missing |

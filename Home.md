@@ -9,7 +9,7 @@ This wiki is the full documentation. The [README](https://github.com/justwaters/
 - **[Installation](Installation)**: run the binary or Docker, first sign-in, upgrading from older versions.
 - **[The web UI](Web-UI)**: a tour of every page.
 - **[Sending logs](Sending-Logs)**: apps over HTTPS, syslog devices, and the command line.
-- **[Run on the internet](Run-On-The-Internet)**: Caddy and a Let's Encrypt certificate for your domain.
+- **[Run on the internet](Run-On-The-Internet)**: a trusted Let's Encrypt certificate for your domain, built in.
 
 ## Using SIEMLite
 
