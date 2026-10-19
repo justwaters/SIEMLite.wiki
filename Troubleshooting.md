@@ -77,9 +77,26 @@ See [Run on the internet](Run-On-The-Internet).
 
 ## Can't change your password
 
-- **"The current password is wrong"**: and after several wrong tries you're locked out for a while, as with signing in.
+- **"The current password is wrong"**: after 10 wrong tries in 15 minutes the account can't try again until the window ends. This limit is separate from signing in, so it never stops you signing in.
 - **No password form on the Account page**: the account belongs to Microsoft Entra ID; its password is managed by your organization.
 - **Forgotten**: an admin can set a new one on the Users page, or run `siemlite users passwd -username <name>`.
+
+## The admin account can't sign in
+
+"This account can only sign in on the server itself" means **Keep the admin account to this server** is on (Users page), or
+**Only allow sign-in with Microsoft** is. Sign in at `https://localhost:8444` on the server. From another computer, tunnel to it first:
+`ssh -L 8444:localhost:8444 you@server`, then open `https://localhost:8444`. A "this port only answers the server itself" error means
+the connection didn't come from the server: use `localhost` on the server or the tunnel, not the server's address. If the local port
+doesn't answer at all, check that `docker compose ps` shows `127.0.0.1:8444->8444` (it needs the v0.17 `compose.yaml`; update with
+`git pull`), or that SIEMLite was started with `-local-addr`.
+
+If nothing works, lift the restrictions on the server with `docker compose exec siemlite siemlite signin reset` (or
+`./siemlite signin reset`); a running SIEMLite applies it within a minute. See [Sign-in restrictions](Users-and-Security#sign-in-restrictions).
+
+## The sign-in page has no password form
+
+**Only allow sign-in with Microsoft** is on, so only Microsoft accounts can sign in. The built-in `admin` account can still sign in on
+the server, at `https://localhost:8444`, where the password form is shown. Turning sign-in with Microsoft off brings passwords back.
 
 ## Sign in with Microsoft doesn't work
 

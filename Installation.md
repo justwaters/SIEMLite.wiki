@@ -26,7 +26,7 @@ sends ten realistic test events a second, attacks included. See [Test logs](Test
 ## Run with Docker
 
 The web UI is built into the binary, so this is a single container. Every release is published as an image for x86-64
-and ARM64: set `SIEMLITE_IMAGE=ghcr.io/justwaters/siemlite:v0.16` in `.env` and run `docker compose pull && docker compose up -d`.
+and ARM64: set `SIEMLITE_IMAGE=ghcr.io/justwaters/siemlite:v0.17` in `.env` and run `docker compose pull && docker compose up -d`.
 Or build from the checkout, and deploy and upgrade with one command:
 
 ```sh
@@ -42,6 +42,7 @@ missed it, set a new one: `docker compose exec siemlite siemlite users passwd -u
 - The database and certificate live in the `siemlite-data` volume, so rebuilds and upgrades keep every event,
   account and key. `docker compose down` keeps the volume; `docker compose down -v` deletes it.
 - Ports: HTTPS on 8443, syslog on 514 (UDP and TCP) and syslog over TLS on 6514. Change the host ports in `.env`.
+  The local port, 8444, is published on `127.0.0.1` only, so only the server itself reaches it (see [Sign-in restrictions](Users-and-Security#sign-in-restrictions)).
 - Settings: every server flag can be set in `.env` as `SIEMLITE_<FLAG>`, e.g. `SIEMLITE_RETENTION_DAYS=90`
   for `-retention-days`. `.env.example` lists the useful ones.
 - Set `SIEMLITE_TLS_HOSTS` to the names or IPs people use to reach the server **before the first start**: the

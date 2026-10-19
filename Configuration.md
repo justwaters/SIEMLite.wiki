@@ -11,6 +11,7 @@ by spaces.
 | `-domain` | | The domain to get a Let's Encrypt certificate for; port 443 must reach SIEMLite |
 | `-acme-directory` | Let's Encrypt | Another ACME server, such as Let's Encrypt's staging server for testing |
 | `-acme-ca-root` | | A CA certificate (PEM file) to trust when talking to the ACME server, for a private ACME CA |
+| `-local-addr` | `localhost:8444` | HTTPS listen address that counts as the server itself, for the [sign-in restrictions](Users-and-Security#sign-in-restrictions) (off when empty). Only the server must be able to reach it |
 | `-http-addr` | | Plain-HTTP listen address for your own reverse proxy that does the HTTPS (off when empty). Never publish it |
 | `-trusted-proxies` | | Reverse proxies whose `X-Forwarded-For` is believed: addresses, networks or host names, e.g. `proxy`. With it set, the `-http-addr` port refuses everyone else |
 | `-db` | `siemlite.db` | SQLite database path; events go in a folder beside it named after it (`siemlite-events`) |
