@@ -1,7 +1,7 @@
 # Sign in with Microsoft (Entra ID)
 
-The **Integrations** page has a **Microsoft Entra ID** card. When it is on, the sign-in page offers **Sign in with Microsoft**, and the
-people in one Entra group can sign in with their work account. Everyone else is refused, even if they are in your organization.
+The **Integrations** page has a **Microsoft Entra ID** card. When it is on, the sign-in page leads with **Continue with Microsoft**
+(the password form is under **Other sign-in methods**), and the people in one Entra group can sign in with their work account. Everyone else is refused, even if they are in your organization.
 
 **Set it up.** The card has the steps; in short, in the Entra admin center:
 

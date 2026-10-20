@@ -109,6 +109,19 @@ The sign-in page shows a short reason, and the server log has the detail.
 
 See [Sign in with Microsoft](Sign-In-With-Microsoft).
 
+## AI Parsers doesn't suggest anything
+
+- **No Suggest a parser button**: AI Parsers is off or not set up. An admin sets it up on the **Integrations** page.
+- **"The AI model is still downloading or Ollama isn't reachable"**: the AI Parsers card shows the download's progress, or why
+  Ollama can't be reached. With Docker, Ollama runs only with `ai` in `COMPOSE_PROFILES` in `.env` (then `docker compose up -d`),
+  and its address is `http://ollama:11434`.
+- **"Some addresses in these lines couldn't be hidden, so nothing was sent to the cloud"**: SIEMLite checks the exact text before
+  sending it to OpenRouter and found an address, or part of one, still in it. Remove those lines from the samples, or use a
+  model on this server.
+- **"OpenRouter refused the API key"** or **"out of credit"**: check the key and the account at [openrouter.ai](https://openrouter.ai).
+- **Suggestions for JSON with dotted field names are vague in the cloud**: dotted names are replaced before sending, field names
+  included. A model on this server sees them as they are.
+
 ## Still stuck
 
 Check the server log, `GET /health` (details when signed in), and the [audit log](Audit-Log), then [open an issue](https://github.com/justwaters/SIEMLite/issues).

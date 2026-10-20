@@ -14,7 +14,7 @@ This wiki is the full documentation. The [README](https://github.com/justwaters/
 ## Using SIEMLite
 
 - [Sources and tokens](Sources-and-Tokens): who is sending, and how to disable or delete them.
-- [Parsers](Parsers): teach SIEMLite how to read a source's lines, with optional local AI help.
+- [Parsers](Parsers): teach SIEMLite how to read a source's lines, with optional AI help on this server or in the cloud ([AI Parsers](Parsers#ai-parsers)).
 - [Search](Search): query syntax and what is searchable.
 - [Alerts](Alerts) and the [Audit log](Audit-Log).
 - [GeoIP and ASN](GeoIP-and-ASN) and [Threat intel](Threat-Intel): event enrichment.

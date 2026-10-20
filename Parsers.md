@@ -24,22 +24,36 @@ Build one on the Parsers page: paste a few sample lines, describe them, and the 
 - **Upload and export** parsers as small JSON files to share them or keep them in version control.
 - A line that doesn't match its source's parser is still stored, parsed as Automatic would, with a `parse_error` field.
 
-## AI help
+## AI Parsers
 
-With a local model running in [Ollama](https://ollama.com), the editor gets a **Suggest a parser** button. SIEMLite
-removes syslog headers and recognises JSON and key=value lines itself, drafts a pattern that matches every sample
-line, and asks the model to name the fields and pick severity and category. It keeps the model's answer only when it
-still reads every sample line. Nothing leaves your network.
+With the **AI Parsers** integration on, the parser editor gets a **Suggest a parser** button. SIEMLite removes syslog
+headers and recognises JSON and key=value lines itself, drafts a pattern that matches every sample line, and asks the
+model to name the fields and pick severity and category. It keeps the model's answer only when it still reads every
+sample line.
 
-With Docker, add to `.env` and run `docker compose up -d` (the model, about 2 GB, downloads once on first start):
+Set it up on the **Integrations** page, choosing where the model runs:
 
-```sh
-COMPOSE_PROFILES=ai
-SIEMLITE_AI_URL=http://ollama:11434
-```
+- **On this server**, with [Ollama](https://ollama.com). Nothing leaves your network. Choose a model size: the card shows
+  this server's CPU cores and memory, recommends the largest model that will answer in reasonable time on them, and marks
+  models that are too big. The chosen model downloads in the background (1 to 9 GB, once), with its progress on the card.
+  With Docker, start Ollama by adding `ai` to `COMPOSE_PROFILES` in `.env` and running `docker compose up -d`; its address is
+  `http://ollama:11434`. Without Docker, run Ollama yourself (`http://localhost:11434`). On a CPU, the medium model
+  (`qwen2.5-coder:3b`) takes about 10-40 seconds per suggestion. Any Ollama model that can answer in a JSON shape can be used.
+- **In the cloud**, with [OpenRouter](https://openrouter.ai) and your API key (from [openrouter.ai/keys](https://openrouter.ai/keys)).
+  Choose a model: the recommended ones are small, fast and inexpensive, and the full list shows every model that can answer
+  in a JSON shape, with its price. The sample lines you ask about are sent to OpenRouter and the model's provider, so:
+  - IP, email and MAC addresses and host names are replaced before sending (on unless you turn it off). Every dotted name
+    counts as a host name, including file and field names such as `index.html` or `actor.ip`, so nothing slips through on an
+    unusual domain; this can make field mapping for JSON with dotted field names less precise. The stand-ins keep the lines'
+    shape, and the answer is changed back, so the parser fits the real lines. Other text, such as user names, is sent as written.
+  - Before anything is sent, SIEMLite checks the exact text: if an address, or part of one, is still there, nothing is sent
+    and you are asked to remove it from the samples or use a model on this server.
+  - SIEMLite asks OpenRouter to use only providers that don't keep or train on what they're sent.
+  - The key is encrypted like the [email](Email) password and never shown again.
 
-Without Docker, run Ollama yourself and start SIEMLite with `-ai-url http://localhost:11434`. The default model is
-`qwen2.5-coder:3b`, which runs on a CPU; a suggestion takes about 10-40 seconds there. Choose another with `-ai-model`.
+Turning the integration off hides the button; its settings are kept. Asking for a suggestion is recorded in the
+[audit log](Audit-Log) (`parser.suggest`), and so are changes to the settings (`system.ai.save`). Before v0.19 this was
+set with `SIEMLITE_AI_URL`; that still works, as the starting settings, until the page saves its own.
 
 ## Automatic parsing
 
