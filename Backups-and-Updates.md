@@ -1,5 +1,19 @@
 # Backups and updates
 
+## Keeping events
+
+SIEMLite keeps events for two years by default. Change it on the **System** page (**Keep events**: 30 days, 90 days, 1 year,
+2 years or any number of days up to ten years); it takes effect at once. Once a day, events older than that are deleted,
+whole days at a time, and making the period shorter deletes them straight away (after asking). Before the page sets it,
+`-retention-days` (`SIEMLITE_RETENTION_DAYS`) does.
+
+Each event is stored under its own date, even when it arrives late, such as a batch of old logs sent at once. An event dated
+before the retention period is refused, since it would be deleted straight away. When 50 or more events more than 30 days
+old arrive from one source in one go (a burst ends after a quiet minute, or after ten minutes), SIEMLite records it in the
+[audit log](Audit-Log) and the built-in rule **Mass ingestion of late logs** raises a High alert naming the source, how many
+events, and the dates they cover. The events themselves keep their own severity. Old logs loaded in bulk on purpose raise it
+too: close the alert once you know why.
+
 ## Backups
 
 On the **System** page, choose **Create backup now**, or set automatic backups to run every 6 hours, every day or every

@@ -132,6 +132,16 @@ See [Sign in with Microsoft](Sign-In-With-Microsoft).
   version, the database may need the newer one; run `./update.sh` to return to the newest, or restore a backup made on the older one.
 - **`./update.sh: No such file or directory`**: the script arrived in v0.20; run `git pull` in the SIEMLite folder first.
 
+## Events are refused as too old, or a "Mass ingestion of late logs" alert
+
+- **"is older than the N days events are kept"**: the event is dated before the retention period, so it isn't stored. Make
+  the period longer under **Keep events** on the System page (two years by default) if you need those logs.
+- **Keep events shows 30 days after updating**: your `.env` still sets `SIEMLITE_RETENTION_DAYS=30` (older copies of
+  `.env.example` did). Choose the period on the System page and save; that takes precedence from then on.
+- **A "Mass ingestion of late logs" alert**: 50 or more events more than 30 days old arrived from one source at once. If you
+  loaded old logs on purpose, close it. Otherwise check the source: a sender replaying old logs, or one whose clock is wrong.
+  The alert's event names the source, how many events and the dates they cover.
+
 ## Still stuck
 
 Check the server log, `GET /health` (details when signed in), and the [audit log](Audit-Log), then [open an issue](https://github.com/justwaters/SIEMLite/issues).
