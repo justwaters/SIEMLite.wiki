@@ -26,6 +26,9 @@ Enter them on the card, choose **Test connection** (it shows the group names and
   kept, the check says so, and it can't sign in again while it is outside the group, so create another admin.
 - **Accounts are matched by Microsoft's object ID**, not by name. A Microsoft user name that matches an existing local account is
   refused, never linked to it, so nobody can take over a local account by having the same name.
+- **The display name is shown** (Justin Waters) in the sidebar, on the Account and Users pages and in audit messages, with
+  the account's email (its username, which stays unique) beside it where it identifies the account. It is taken from
+  Microsoft at each sign-in and at every membership check, so a rename in Entra shows up within five minutes.
 - **Password sign-in stays** for local accounts unless you choose **Only allow sign-in with Microsoft** (see
   [Sign-in restrictions](Users-and-Security#sign-in-restrictions)), so keep a local admin in case Microsoft is unreachable. Accounts that sign in with
   Microsoft have no password. Turning the integration off, or removing it, stops new Microsoft sign-ins and signs out everyone who signed in

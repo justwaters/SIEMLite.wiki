@@ -43,4 +43,4 @@ Pass `-update-check=false` (or `SIEMLITE_UPDATE_CHECK=false`) to stop SIEMLite c
   so a bad update can't stop the container from starting. This needs no access to the Docker socket.
   `docker compose exec siemlite siemlite ...` commands (and `siemlite version`) still run the image's own version
   until the image is rebuilt or pulled.
-- If SIEMLite can't write where it needs to, the card says so and shows `docker compose pull && docker compose up -d`.
+- If SIEMLite can't write where it needs to, the card says so and suggests `./update.sh` (see [Run with Docker](Installation#run-with-docker)).

@@ -39,17 +39,26 @@ Set it up on the **Integrations** page, choosing where the model runs:
   With Docker, start Ollama by adding `ai` to `COMPOSE_PROFILES` in `.env` and running `docker compose up -d`; its address is
   `http://ollama:11434`. Without Docker, run Ollama yourself (`http://localhost:11434`). On a CPU, the medium model
   (`qwen2.5-coder:3b`) takes about 10-40 seconds per suggestion. Any Ollama model that can answer in a JSON shape can be used.
-- **In the cloud**, with [OpenRouter](https://openrouter.ai) and your API key (from [openrouter.ai/keys](https://openrouter.ai/keys)).
-  Choose a model: the recommended ones are small, fast and inexpensive, and the full list shows every model that can answer
-  in a JSON shape, with its price. The sample lines you ask about are sent to OpenRouter and the model's provider, so:
+- **In the cloud**, with your API key for one of these services:
+  - [OpenRouter](https://openrouter.ai) (keys at [openrouter.ai/keys](https://openrouter.ai/keys)): hundreds of models from many
+    companies, with prices shown. SIEMLite asks OpenRouter to use only companies that don't keep or train on what they're sent.
+  - [Anthropic](https://www.anthropic.com) (keys at [console.anthropic.com](https://console.anthropic.com/settings/keys)): Claude.
+  - [Google Gemini](https://ai.google.dev) (keys at [aistudio.google.com](https://aistudio.google.com/apikey)). With a free key,
+    Google may use what is sent to improve its products; a key on a paid (billing) project doesn't.
+  - [OpenAI](https://platform.openai.com) (keys at [platform.openai.com](https://platform.openai.com/api-keys)).
+  - [NVIDIA](https://build.nvidia.com) (keys at [build.nvidia.com](https://build.nvidia.com/settings/api-keys)): NVIDIA's hosted
+    open models, such as Llama and Nemotron.
+
+  Choose the service and a model: the card reads the service's own model list with your key and recommends small, fast and
+  inexpensive ones. Each service keeps its own key and model, so you can switch between them without entering them again.
+  The sample lines you ask about are sent to the service, so:
   - IP, email and MAC addresses and host names are replaced before sending (on unless you turn it off). Every dotted name
     counts as a host name, including file and field names such as `index.html` or `actor.ip`, so nothing slips through on an
     unusual domain; this can make field mapping for JSON with dotted field names less precise. The stand-ins keep the lines'
     shape, and the answer is changed back, so the parser fits the real lines. Other text, such as user names, is sent as written.
   - Before anything is sent, SIEMLite checks the exact text: if an address, or part of one, is still there, nothing is sent
     and you are asked to remove it from the samples or use a model on this server.
-  - SIEMLite asks OpenRouter to use only providers that don't keep or train on what they're sent.
-  - The key is encrypted like the [email](Email) password and never shown again.
+  - The keys are encrypted like the [email](Email) password and never shown again.
 
 Turning the integration off hides the button; its settings are kept. Asking for a suggestion is recorded in the
 [audit log](Audit-Log) (`parser.suggest`), and so are changes to the settings (`system.ai.save`). Before v0.19 this was

@@ -122,6 +122,16 @@ See [Sign in with Microsoft](Sign-In-With-Microsoft).
 - **Suggestions for JSON with dotted field names are vague in the cloud**: dotted names are replaced before sending, field names
   included. A model on this server sees them as they are.
 
+## ./update.sh doesn't finish
+
+- **"Couldn't ask GitHub for the newest release"**: the server can't reach api.github.com. Name the version instead:
+  `./update.sh v0.20`.
+- **"This SIEMLite is built from this folder, so it can't switch to ..."**: there's no release image in `.env`. Run `git pull`
+  and `./update.sh`, or set `SIEMLITE_IMAGE=ghcr.io/justwaters/siemlite:<version>` in `.env` to use releases.
+- **"SIEMLite hasn't reported healthy yet"**: look at `docker compose logs --tail 50 siemlite`. After going back to an older
+  version, the database may need the newer one; run `./update.sh` to return to the newest, or restore a backup made on the older one.
+- **`./update.sh: No such file or directory`**: the script arrived in v0.20; run `git pull` in the SIEMLite folder first.
+
 ## Still stuck
 
 Check the server log, `GET /health` (details when signed in), and the [audit log](Audit-Log), then [open an issue](https://github.com/justwaters/SIEMLite/issues).
