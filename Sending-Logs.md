@@ -25,7 +25,8 @@ From the command line:
 ./siemlite keys create -name myapp
 ```
 
-Then post logs, one per line:
+Then post logs, one per line. A body that is all JSON (pretty-printed objects, or arrays of them) is read one object at a
+time instead, so an app can send its JSON logs as it prints them:
 
 ```sh
 curl --cacert siemlite.crt -X POST 'https://localhost:8443/api/v1/logs?source=myapp' \

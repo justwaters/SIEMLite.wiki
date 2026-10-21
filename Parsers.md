@@ -11,6 +11,17 @@ values to keep. Choose how a source's lines are read on the Sources page:
 
 Build one on the Parsers page: paste a few sample lines, describe them, and the preview shows how each line is read.
 
+Or let SIEMLite build it: paste the samples and choose **Draft a parser**. It needs no AI model. SIEMLite works out the
+format (JSON, key=value, syslog or free text) and, for JSON and key=value lines, which keys hold what, from both their names
+and their values: timestamps become the time, IP addresses the source or destination (by names like `dest_`), `detail` or
+`description` the message, `username` or `actor` the user, a level field the severity. Without a level field, an action,
+outcome or status field decides it (failures and refusals medium, deletions and permission changes low, the rest
+informational; for HTTP status codes, 5xx medium and 4xx low). Free text gets a pattern that matches every sample. Check the
+preview and the field mapping, adjust anything, and save. With [AI Parsers](Parsers#ai-parsers) on, **Suggest with AI** starts from
+the same draft and asks the model to improve it.
+
+JSON can be pasted as it comes: pretty-printed objects, or an array of them, become one object per line.
+
 - **Text with a fixed layout**: write one line out with `{name}` where values change, e.g.
   `{src_ip} - {user} [{time}] "{method} {path} {protocol}" {status}`. Spaces match any run of spaces, `{}` skips text,
   and `{name:regex}` sets exactly what to match (`{status:\d+}`).
