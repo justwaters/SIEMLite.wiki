@@ -16,6 +16,7 @@
 - [Threat intel](Threat-Intel)
 - [Users and security](Users-and-Security)
 - [Integrations](Integrations)
+- [AI agents (MCP)](AI-Agents-MCP)
 - [Sign in with Microsoft](Sign-In-With-Microsoft)
 - [Email](Email)
 - [Backups and updates](Backups-and-Updates)

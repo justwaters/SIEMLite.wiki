@@ -30,6 +30,7 @@ devices ──syslog UDP/TCP/TLS──▶ syslogd ┴─▶ enrich (GeoIP, threa
 - **`pkg/search`**: combines time window, OCSF filters and FTS5.
 - **`pkg/retention`**: deletes expired days' files, and older events from the day the cutoff falls in.
 - **`pkg/alerts`**: the alert engine: runs each rule over the events since its last check.
+- **`pkg/mcp`**: a small Model Context Protocol server (JSON-RPC over HTTP, tools filtered by access level); **`pkg/agents`**: AI agent tokens and the "AI agents (MCP)" integration; the tools themselves are in `api/mcp.go` and run the REST handlers as the token.
 - **`pkg/audit`**: writes the audit log as INTERNAL events.
 - **`pkg/auth`**: access tokens, users, roles, source limits, sessions and permission checks.
 - **`api`**: HTTPS server and endpoints. **`web`**: the embedded UI.
