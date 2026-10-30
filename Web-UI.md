@@ -7,6 +7,7 @@ Sign in at your SIEMLite address. Admins see every page; standard users see the 
   Enter to open the results in the Database.
 - **Database**: every event, newest first, with full-text search, a **From mm/dd/yy to mm/dd/yy** date range and filters
   for source, severity, category, IPs, user, program, country and threat matches. Open an event for its details.
+  It loads 100 events at a time: scroll to the end, or choose **Show more events**, for the next 100.
   The address bar keeps the search, so it can be bookmarked or shared.
 - **Alerts**: alerts raised by the rules, by severity, with how many events and when. Open the events behind an alert,
   acknowledge it while you look into it, then close it. The **Rules** tab lists the rules; admins add, edit and switch them off.

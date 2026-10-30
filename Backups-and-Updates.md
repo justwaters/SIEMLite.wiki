@@ -49,6 +49,11 @@ seconds. Nothing changes if the download or check fails. Updates are recorded in
 first if you might want to go back: a newer version can upgrade the database in ways older versions can't read.
 Pass `-update-check=false` (or `SIEMLITE_UPDATE_CHECK=false`) to stop SIEMLite contacting GitHub at all.
 
+**Everyone is signed out when SIEMLite changes version**, however it was updated (the button, `docker compose pull`, a new
+binary, or going back to an older one), so people sign in again on the new version. Restarting the same version keeps
+sessions. The audit log records it ("SIEMLite changed from v0.25 to v0.26: everyone was signed out"), and the person who
+used **Update and restart** is told why when the sign-in page comes back.
+
 - **A plain program** is replaced in place. The button appears when SIEMLite can write to its own folder.
 - **Docker** can't replace the program inside the image, so the update is saved in the data volume
   (`/data/bin`) and the image's program hands over to it each time it starts. It survives restarts and
