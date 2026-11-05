@@ -1,6 +1,6 @@
 # Installation
 
-Two ways to run SIEMLite: a prebuilt binary (or built from source), or Docker. Either can run on the internet with a Let's Encrypt certificate. The web UI is built into the binary, so there is nothing else to install.
+Three ways to run SIEMLite: a prebuilt binary (or built from source), a systemd service installed with one command, or Docker. Any can run on the internet with a Let's Encrypt certificate. The web UI is built into the binary, so there is nothing else to install.
 
 ## Run the binary
 
@@ -23,10 +23,54 @@ warn about the self-signed certificate unless you trust `siemlite.crt` or supply
 Nothing to look at yet? Run the log generator next to it, which SIEMLite sets up on first start: `loggen -eps 10`
 sends ten realistic test events a second, attacks included. See [Test logs](Test-Logs).
 
+## Install as a service (Linux)
+
+On Ubuntu or any other systemd Linux server, SIEMLite installs itself. Download the release for your machine (or build
+it), then run it with the `install` subcommand as root:
+
+```sh
+sudo ./siemlite install --dry-run   # print what it would do, change nothing
+sudo ./siemlite install             # install, or update an existing install
+```
+
+It is a subcommand, not something the program does by itself, so running `./siemlite` to try it never touches the system.
+The installer:
+
+1. Copies the program to `/usr/local/bin/siemlite` (root-owned, replaced atomically).
+2. Creates the `siemlite` system user (no login, no home) and `/var/lib/siemlite` (mode 0700, owned by that user) for the
+   database, certificate and backups.
+3. Writes `/etc/siemlite/siemlite.env` from the defaults: HTTPS on `0.0.0.0:8443` and syslog on UDP and TCP 514
+   (`--no-syslog` leaves syslog off). Settings are `SIEMLITE_<FLAG>=value` lines, as in [Options](Configuration).
+4. Writes the hardened `siemlite.service` (`NoNewPrivileges`, `ProtectSystem=strict`, `ProtectHome`, `PrivateTmp`,
+   `Restart=on-failure`; the one capability, binding ports below 1024, is granted only while the settings listen on one).
+5. Creates the `admin` account and prints its password **once, on your terminal** (it does not go to the journal), then
+   runs `systemctl daemon-reload`, `enable` and `start`.
+
+The service runs as an unprivileged user, so the [Security audit](Security-Audit) checks for that and for file
+permissions pass.
+
+**Updating:** download the new release and run `sudo ./siemlite install` again. It replaces the program atomically,
+restarts the service and says what changed (`program: v0.27 -> v0.28`). It keeps the data, never overwrites
+`siemlite.env`, and rewrites the unit only if you haven't edited it; if you have, yours is kept and the new one is saved
+as `siemlite.service.new` to compare. Put changes to the unit in a drop-in (`systemctl edit siemlite`) so updates can
+refresh the rest. It refuses to go back to an older version unless you add `--allow-downgrade`.
+
+**Removing:** `sudo siemlite install --uninstall` removes the service and program and keeps the data, settings and user;
+add `--purge` to delete those too. `--dry-run` works with both.
+
+It refuses, changing nothing and exiting non-zero, when it isn't run as root, the OS isn't Linux, systemd isn't running,
+or it is inside a container (use [Docker](Installation#run-with-docker) there).
+
+**How this relates to the other ways to update.** Docker has its own path (`./update.sh`) and the installer won't run in a
+container, so they never meet. The **System** page's [Update and restart](Backups-and-Updates#updates) button cannot replace the program
+of a service installed this way, on purpose: the program is root-owned and the service can't write to it, so a flaw in
+SIEMLite can't swap the program that an admin later runs with `sudo`. The card says it can't write to
+`/usr/local/bin`; update with `sudo ./siemlite install` instead. The System page still tells you when a release is out.
+
 ## Run with Docker
 
 The web UI is built into the binary, so this is a single container. Every release is published as an image for x86-64
-and ARM64: set `SIEMLITE_IMAGE=ghcr.io/justwaters/siemlite:v0.27` in `.env` to use it, or leave it out to build from the
+and ARM64: set `SIEMLITE_IMAGE=ghcr.io/justwaters/siemlite:v0.28.2` in `.env` to use it, or leave it out to build from the
 checkout. Either way, start and update with `./update.sh`:
 
 ```sh

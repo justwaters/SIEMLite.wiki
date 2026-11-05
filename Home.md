@@ -21,6 +21,7 @@ This wiki is the full documentation. The [README](https://github.com/justwaters/
 - [Users and security](Users-and-Security).
 - [Integrations](Integrations): the services SIEMLite connects to.
 - [AI agents (MCP)](AI-Agents-MCP): let Claude Code, the Gemini CLI, OpenCode and other AI agents search logs and manage alerts, sources and parsers.
+- [Security audit](Security-Audit): checks SIEMLite and the server it runs on, with the fix for each finding.
 - [Sign in with Microsoft](Sign-In-With-Microsoft): let an Entra group sign in with their work accounts.
 - [Email](Email): the mail server SIEMLite sends through.
 - [Backups and updates](Backups-and-Updates).

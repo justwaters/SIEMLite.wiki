@@ -54,7 +54,7 @@ binary, or going back to an older one), so people sign in again on the new versi
 sessions. The audit log records it ("SIEMLite changed from v0.25 to v0.26: everyone was signed out"), and the person who
 used **Update and restart** is told why when the sign-in page comes back.
 
-- **A plain program** is replaced in place. The button appears when SIEMLite can write to its own folder.
+- **A plain program** is replaced in place. The button appears when SIEMLite can write to its own folder. A [systemd service installed with `siemlite install`](Installation#install-as-a-service-linux) can't, by design: update it with `sudo ./siemlite install`.
 - **Docker** can't replace the program inside the image, so the update is saved in the data volume
   (`/data/bin`) and the image's program hands over to it each time it starts. It survives restarts and
   `docker compose up -d`. When you later rebuild or pull an image that is as new, the saved copy is removed

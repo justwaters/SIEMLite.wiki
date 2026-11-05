@@ -15,8 +15,11 @@ Or let SIEMLite build it: paste the samples and choose **Draft a parser**. It ne
 format (JSON, key=value, syslog or free text) and, for JSON and key=value lines, which keys hold what, from both their names
 and their values: timestamps become the time, IP addresses the source or destination (by names like `dest_`), `detail` or
 `description` the message, `username` or `actor` the user, a level field the severity. Without a level field, an action,
-outcome or status field decides it (failures and refusals medium, deletions and permission changes low, the rest
-informational; for HTTP status codes, 5xx medium and 4xx low). Free text gets a pattern that matches every sample. Check the
+outcome or status field decides it, by keywords: `breach`, `attack` and `malware` critical; `disable`, `revok`, `unauthori`,
+`privilege`, `admin`, `grant` and `critical` high; `delete`, `remov`, `denied`, `deny`, `refus`, `forbidden`, `reset`,
+`password`, `role`, `permission`, `reject`, `lock`, `block` and `alert` medium; `error`, `fail` and `invalid` low; the rest
+informational. A value with several keywords gets the most severe one's level. For HTTP status codes, 5xx is medium and 4xx
+low. When you choose a severity from a field's value, **Reset** next to **Add rule** puts these keyword rules back. Free text gets a pattern that matches every sample. Check the
 preview and the field mapping, adjust anything, and save. With [AI Parsers](Parsers#ai-parsers) on, **Suggest with AI** starts from
 the same draft and asks the model to improve it.
 

@@ -29,4 +29,4 @@ by spaces.
 | `-backup-dir` | `<db dir>/backups` | Folder for database backups |
 | `-update-check` | `true` | Check GitHub for new releases and offer updates on the System page |
 
-`siemlite version` prints the version.
+`siemlite version` prints the version. `siemlite install` installs it as a service (see [Install as a service](Installation#install-as-a-service-linux)).

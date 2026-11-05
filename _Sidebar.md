@@ -17,6 +17,7 @@
 - [Users and security](Users-and-Security)
 - [Integrations](Integrations)
 - [AI agents (MCP)](AI-Agents-MCP)
+- [Security audit](Security-Audit)
 - [Sign in with Microsoft](Sign-In-With-Microsoft)
 - [Email](Email)
 - [Backups and updates](Backups-and-Updates)
