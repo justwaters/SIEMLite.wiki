@@ -19,7 +19,9 @@
 - [AI agents (MCP)](AI-Agents-MCP)
 - [Security audit](Security-Audit)
 - [Sign in with Microsoft](Sign-In-With-Microsoft)
+- [Slack and Teams](Slack-and-Teams)
 - [Email](Email)
+- [Reports](Reports)
 - [Backups and updates](Backups-and-Updates)
 - [Test logs](Test-Logs)
 

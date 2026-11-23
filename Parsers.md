@@ -55,7 +55,9 @@ Set it up on the **Integrations** page, choosing where the model runs:
   (`qwen2.5-coder:3b`) takes about 10-40 seconds per suggestion. Any Ollama model that can answer in a JSON shape can be used.
 - **In the cloud**, with your API key for one of these services:
   - [OpenRouter](https://openrouter.ai) (keys at [openrouter.ai/keys](https://openrouter.ai/keys)): hundreds of models from many
-    companies, with prices shown. SIEMLite asks OpenRouter to use only companies that don't keep or train on what they're sent.
+    companies, with prices shown. SIEMLite asks OpenRouter to use only companies that don't keep or train on what they're sent. Free models usually run only on companies that do, so
+    they are refused; turn on **Allow free models** (off by default) to use a free model (an ID ending `:free`) anyway. It
+    applies to free models only, and the lines are still masked unless you turn that off.
   - [Anthropic](https://www.anthropic.com) (keys at [console.anthropic.com](https://console.anthropic.com/settings/keys)): Claude.
   - [Google Gemini](https://ai.google.dev) (keys at [aistudio.google.com](https://aistudio.google.com/apikey)). With a free key,
     Google may use what is sent to improve its products; a key on a paid (billing) project doesn't.
@@ -77,6 +79,25 @@ Set it up on the **Integrations** page, choosing where the model runs:
 Turning the integration off hides the button; its settings are kept. Asking for a suggestion is recorded in the
 [audit log](Audit-Log) (`parser.suggest`), and so are changes to the settings (`system.ai.save`). Before v0.19 this was
 set with `SIEMLITE_AI_URL`; that still works, as the starting settings, until the page saves its own.
+
+## AI Alerts
+
+The **AI Alerts** integration suggests alert rules. Every so often (every hour, 6 hours or day, as you choose) it gives a model a
+summary of the logs from the last hour, 6 hours, day or week, together with the rules you already have, and asks what is worth
+catching that they don't. The summary is counts (by severity, program, host, user and address) and the commonest kinds of message
+with one example each; SIEMLite's own audit events are left out. The model's answers are kept only if they hold up: the search
+must run, find events in the logs it read, and not repeat an existing or earlier rule, and at most 5 are kept per look.
+
+Proposals wait on the card, with the rule in plain words, why the model suggested it and how many events its search matched.
+**Accept and turn on** makes an ordinary rule (checked like one made by hand, and editable on the Alerts page); **Dismiss** keeps
+it from being proposed again. **Nothing is raised, closed or changed by the model**: a proposal does nothing until a person
+accepts it. Past 25 waiting proposals it stops looking until some are decided.
+
+It uses the model chosen on the **AI Parsers** card, on this server or in the cloud, with the same masking of addresses and
+host names; set that up first, then switch AI Alerts on (it is off until you do). **Look now** runs a look at once. Every look is
+recorded in the audit log: which model, how many events, how many rules it proposed, and whether a summary left this server.
+Log lines are written by whatever sent them, so the prompt tells the model to treat the summary as data and never follow
+anything written in it; since a person reviews each proposal, the worst a planted line can do is suggest a rule.
 
 ## Automatic parsing
 

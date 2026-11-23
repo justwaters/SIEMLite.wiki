@@ -10,6 +10,12 @@ snippet that sends a log in curl, Python, Go, JavaScript or React, with the addr
 address starts as the one in your browser; change it to the address your apps use to reach SIEMLite if that differs.
 Tokens can only send logs; they can't search or sign in.
 
+To replace a token without losing the source, choose **Manage** on its row, then **New token**. The old token stops
+working at once, so anything still sending with it gets a `401` until you give it the new one. The source keeps its name,
+parser and logs (and stays disabled if it was), and the new token is shown once, like the first. Use this when a token
+is lost or may have leaked. After replacing the Log generator's token, save the new one over `siemlite-loggen.token` or
+pass it with `-token`.
+
 The snippets trust `siemlite.crt`, since the certificate is self-signed unless you supplied your own. Copy it next to
 the code (`docker compose cp siemlite:/data/siemlite.crt .` with Docker) and remove those lines if your certificate is
 already trusted. A log sent returns `202` when accepted, `401` if the token is wrong or the source is disabled, and

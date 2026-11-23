@@ -15,7 +15,7 @@ means all of them apply, and quotes hold a value with spaces:
 | `src_ip=10.0.0.1,10.0.0.2` | the source address is one of those |
 | `dst_ip=...` | the destination address is one of those |
 | `ip=192.168.48.21` | either address is |
-| `user="Jonathan Martinez",bob` | the user is one of those |
+| `user="Jonathan Martinez",bob` | the user is one of those (single quotes work too: `user='Jonathan Martinez'`) |
 | `host=web1` · `program=sshd` | the reporting host, or the program that wrote it |
 | `source=Firewall,Syslog` | the log source (its name, or id) is one of those |
 | `severity=high,critical` | the severity is (1-6, or info, low, medium, high, critical, fatal) |
@@ -30,10 +30,15 @@ the database is large.
 
 Full-text search covers the parsed event: its message, program, host, user, source and destination addresses and the
 **values** of the extra fields a parser picked out, not their names (so `failed` doesn't find an event that merely has a
-field called `failed`; use `failed=...` to ask about that field). The original line is kept for 24 hours after it arrives (shown in an event's details),
+field called `failed`; use `failed=...` to ask about that field). The original line is kept for 24 hours after it arrives, unless you change that on the System page (**Keep original lines**: any number of hours, or 0 to keep it as long as the event). It is shown in an event's details,
 then removed; the parsed event stays for the whole retention period and is what the Database page shows. Searching works
 the same before and after the original goes, so search for what the parser understood rather than for a stray piece of
 the raw text.
+
+A JSON line sent without a custom parser keeps every value, not only the message, time and level: the rest are stored as extra fields
+(nested objects as dotted names such as `meta.reason`), up to 100 values per event, each cut at 2,048 characters. An OCSF-style line
+keeps what the event has no column for, such as ports and the activity. A syslog line's header (priority, process id, message id,
+structured data) is not kept: if you need it, give that source a custom parser.
 
 ## Filters
 

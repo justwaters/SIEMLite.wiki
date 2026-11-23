@@ -23,7 +23,9 @@ This wiki is the full documentation. The [README](https://github.com/justwaters/
 - [AI agents (MCP)](AI-Agents-MCP): let Claude Code, the Gemini CLI, OpenCode and other AI agents search logs and manage alerts, sources and parsers.
 - [Security audit](Security-Audit): checks SIEMLite and the server it runs on, with the fix for each finding.
 - [Sign in with Microsoft](Sign-In-With-Microsoft): let an Entra group sign in with their work accounts.
+- [Slack and Teams](Slack-and-Teams): send alerts to a channel.
 - [Email](Email): the mail server SIEMLite sends through.
+- [Reports](Reports): a summary of a period, as a PDF or by email.
 - [Backups and updates](Backups-and-Updates).
 - [Test logs (loggen)](Test-Logs): realistic sample logs, attacks included.
 

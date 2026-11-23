@@ -8,13 +8,15 @@ time (the agent using it is refused straight away). The switch on the card keeps
 | Level | Tools |
 |---|---|
 | **Read-only** | `search_events` (the Database search with its filters, newest first, 200 at most; the original line only with `include_raw`), `get_stats` (the dashboard's numbers for the last N hours), `list_alerts`, `list_rules`, `list_sources` |
-| **Analyst** | the above, and `set_alert_status` (acknowledge, close or reopen an alert) |
+| **Analyst** | the above, and `set_alert_status` (acknowledge, close or reopen an alert) and `create_alert` (open an alert for something found in the logs that no rule describes, with a severity, what it is about and a note saying why; raising it again adds to the open one) |
 | **Admin** | the above, and `list_parsers`, `get_parser`, `draft_parser`, `test_parser`, `save_parser`, `delete_parser`, `create_source`, `update_source`, `delete_source` |
 
 Agents can't reach users, passwords, sign-in settings, Microsoft sign-in, certificates, email, backups, retention or alert rules
 (they can read rules). A tool the token's level doesn't allow isn't listed, and calling it by name is refused. The tools run the
 same checks as the web pages, so a bad search, a missing name or a parser that doesn't compile comes back as a message the agent
-can act on. To connect Claude Code:
+can act on. Everything an agent does is audited: each tool call, searches and other reads included, is recorded in the audit log
+(the INTERNAL source) under the token's name (`agent:<name>`) with the tool, its arguments and whether it worked, and a call the token's
+level refuses is recorded as `mcp.denied` at medium severity. To connect Claude Code:
 
 ```
 claude mcp add --transport http siemlite https://siemlite.example.com/mcp --header "Authorization: Bearer slmcp_..."
