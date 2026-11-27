@@ -42,6 +42,6 @@ structured data) is not kept: if you need it, give that source a custom parser.
 
 ## Filters
 
-On the Database page the **Source** filter is a checklist: tick one or more sources to search just those (nothing ticked means all of them). The choice is kept in the page address, as `source=3,5`, so links and reloads keep it. The date range uses SIEMLite's own date and time pickers.
+On the Database page the **Source** filter is a checklist: tick one or more sources to search just those (nothing ticked means all of them). The choice is kept in the page address, as `source=3,5`, so links and reloads keep it. (That is the page address only: the API takes `source_id=3,5`, and its `source` is the program name.) The date range uses SIEMLite's own date and time pickers.
 
 Beyond the text query, the Database page and the search API filter by time range (`start`, `end`), `severity`, `category`, `class`, `src_ip`, `dst_ip`, `user`, `source` (program), `source_id` (a source id; repeat it or give a comma-separated list, `source_id=3,5`, for events from any of those sources, up to 200; users limited to some sources get only the overlap), `host`, `country`, `asn`, `threat=true`, `limit` (max 1000) and `offset`. Results are newest first. See the [API reference](API-Reference).

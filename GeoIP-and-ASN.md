@@ -12,7 +12,7 @@ is stored.
   in without a restart. A file is only downloaded when there is a newer month than the one you have; older editions
   are deleted. A failed download never replaces a working database, and never holds up an update.
 - **Where it is kept.** `geoip/` next to the database (`/data/geoip` in the container), as
-  `dbip-city-lite-YYYY-MM.mmdb` and `dbip-asn-lite-YYYY-MM.mmdb`, about 140 MB together.
+  `dbip-city-lite-YYYY-MM.mmdb` and `dbip-asn-lite-YYYY-MM.mmdb`, about 140 MB together once unpacked (about 65 MB is downloaded).
 - **The System page** has an **IP locations** panel: a switch (on by default), which editions you have, when it last
   checked, what went wrong if it did, and **Check now**. Hovering an IP in the Database says why it has no location
   when it has none.

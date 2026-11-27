@@ -7,7 +7,7 @@ Sign in at your SIEMLite address. Admins see every page; standard users see the 
   Enter to open the results in the Database.
 - **Database**: every event, newest first, with full-text search, a **From mm/dd/yy to mm/dd/yy** date range and filters
   for source, severity, category, IPs, user, program, country and threat matches. The **Source** filter is a checklist: tick
-  one or more sources (nothing ticked means all of them) to search just those; the choice is kept in the address, as `source=3,5`.
+  one or more sources (nothing ticked means all of them) to search just those; the choice is kept in the address, as `source=3,5` (the API's parameter is `source_id`).
   Open an event for its details.
   It loads 100 events at a time: scroll to the end, or choose **Show more events**, for the next 100.
   The address bar keeps the search, so it can be bookmarked or shared.
