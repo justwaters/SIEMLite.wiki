@@ -26,7 +26,7 @@ can't lock the owner out of signing in. Admins can set anyone's password on the 
 Passwords are stored as bcrypt hashes. Sessions last 12 hours, use an `HttpOnly`, `Secure`, `SameSite=Strict` cookie,
 and end on sign-out. After 10 failed sign-ins in 15 minutes a client address is locked out for the rest of the window, and an account is locked after 50 failed sign-ins from any addresses. A locked account answers like a wrong password, so the lockout can't be used to find out which usernames exist.
 
-### Sign-in restrictions
+## Sign-in restrictions
 
 Two switches tighten who can sign in with a password. Both take effect at once, for new sign-ins and for sessions already open.
 

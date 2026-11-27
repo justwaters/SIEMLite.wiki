@@ -70,7 +70,7 @@ SIEMLite can't swap the program that an admin later runs with `sudo`. The card s
 ## Run with Docker
 
 The web UI is built into the binary, so this is a single container. Every release is published as an image for x86-64
-and ARM64: set `SIEMLITE_IMAGE=ghcr.io/justwaters/siemlite:v0.33` in `.env` to use it, or leave it out to build from the
+and ARM64: set `SIEMLITE_IMAGE=ghcr.io/justwaters/siemlite:v0.40` in `.env` to use it, or leave it out to build from the
 checkout. Either way, start and update with `./update.sh`:
 
 ```sh
@@ -107,7 +107,8 @@ missed it, set a new one: `docker compose exec siemlite siemlite users passwd -u
   shell, so use a throwaway container; the volume is named after the checkout folder):
   `docker run --rm -v siemlite_siemlite-data:/data alpine rm /data/siemlite.crt /data/siemlite.key && docker compose restart`.
   To trust the certificate on a client, copy it out with `docker compose cp siemlite:/data/siemlite.crt .`.
-- GeoIP: put the `.mmdb` files in `./geoip/` and set `SIEMLITE_GEOIP_CITY=/geoip/GeoLite2-City.mmdb` (and `_ASN`).
+- GeoIP: nothing to do; SIEMLite downloads the free DB-IP databases into the data volume. Only to use your own, put the
+  `.mmdb` files in `./geoip/` and set `SIEMLITE_GEOIP_CITY=/geoip/GeoLite2-City.mmdb` (and `_ASN`).
 - Management commands run inside the container:
   `docker compose exec siemlite siemlite users create -username alice -role standard`, and the same for `keys`
   and `intel`. To import a feed file, pipe it in: `docker compose exec -T siemlite siemlite intel import -source x -file - < iocs.txt`.
@@ -123,6 +124,8 @@ To serve SIEMLite on a public domain with a trusted certificate from Let's Encry
 ## Upgrading
 
 SIEMLite upgrades its database automatically on first start. On the System page you can [update in place](Backups-and-Updates#updates), for a plain binary and for Docker. You can also pull or rebuild the image: `docker compose pull && docker compose up -d`, or `git pull && docker compose up -d --build`. Notes for each older version:
+
+Version 0.40 upgrades the database to schema 25 on first start. Make a backup first if you want a way back to v0.39, since an older version can't read a newer database.
 
 ### From v0.8
 

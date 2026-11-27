@@ -26,6 +26,7 @@ devices ──syslog UDP/TCP/TLS──▶ syslogd ┴─▶ enrich (GeoIP, threa
 - **`pkg/ingest`**: enriches each event, then a buffered channel and worker pool that flushes in batches.
 - **`pkg/syslogd`**: UDP, TCP and TLS syslog listeners with a sender allowlist.
 - **`pkg/enrich`**: enrichment document and GeoIP/ASN lookups (`.mmdb`, reloaded on change).
+- **`pkg/geoipdb`**: downloads and verifies the DB-IP lite databases, one edition a month.
 - **`pkg/intel`**: feed parsing, the in-memory indicator matcher and feed refresh.
 - **`pkg/search`**: combines time window, OCSF filters and FTS5.
 - **`pkg/retention`**: deletes expired days' files, and older events from the day the cutoff falls in.

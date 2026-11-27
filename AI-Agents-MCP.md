@@ -8,7 +8,7 @@ time (the agent using it is refused straight away). The switch on the card keeps
 | Level | Tools |
 |---|---|
 | **Read-only** | `search_events` (the Database search with its filters, newest first, 200 at most; the original line only with `include_raw`), `get_stats` (the dashboard's numbers for the last N hours), `list_alerts`, `list_rules`, `list_sources` |
-| **Analyst** | the above, and `set_alert_status` (acknowledge, close or reopen an alert) and `create_alert` (open an alert for something found in the logs that no rule describes, with a severity, what it is about and a note saying why; raising it again adds to the open one) |
+| **Analyst** | the above, and `set_alert_status` (acknowledge, close or reopen an alert; closing needs a `note` saying why) and `create_alert` (open an alert for something found in the logs that no rule describes, with a severity, what it is about and a note saying why; raising it again adds to the open one) |
 | **Admin** | the above, and `list_parsers`, `get_parser`, `draft_parser`, `test_parser`, `save_parser`, `delete_parser`, `create_source`, `update_source`, `delete_source` |
 
 Agents can't reach users, passwords, sign-in settings, Microsoft sign-in, certificates, email, backups, retention or alert rules

@@ -19,9 +19,9 @@ by spaces.
 | `-tls-cert`, `-tls-key` | `<db dir>/siemlite.crt`, `.key` | Certificate and key; a self-signed pair is generated if both are missing |
 | `-tls-hosts` | | Extra DNS names or IPs for a generated certificate |
 | `-syslog-udp`, `-syslog-tcp`, `-syslog-tls` | | Syslog listen addresses, e.g. `:514`, `:514`, `:6514` (each off when empty) |
-| `-syslog-allow` | loopback and private networks | Comma-separated IPs/CIDRs allowed to send syslog |
-| `-geoip-city` | | MaxMind or DB-IP City/Country `.mmdb` |
-| `-geoip-asn` | | MaxMind or DB-IP ASN `.mmdb` |
+| `-syslog-allow` | loopback and private networks | Comma-separated IPs/CIDRs allowed to send syslog (the Syslog source's Manage dialog overrides it) |
+| `-geoip-city` | | Your own MaxMind or DB-IP City/Country `.mmdb`; optional, SIEMLite downloads DB-IP's itself without it |
+| `-geoip-asn` | | Your own MaxMind or DB-IP ASN `.mmdb`; optional, as above |
 | `-intel-feed` | | Threat intel feed as `name=https://url`; repeat for several |
 | `-intel-refresh` | `6h` | How often to re-download feeds |
 | `-ai-url` | | Ollama server for [AI Parsers](Parsers#ai-parsers), e.g. `http://ollama:11434`: turns it on with this server until the Integrations page saves its own settings |

@@ -2,7 +2,7 @@
 
 A rule counts matching events and raises an alert when there are enough of them within a time window. Matching events
 can be narrowed by a search (the same syntax as the Database, including field terms such as `action=ingest.late`), a minimum severity, threat intel matches and a source,
-and counted separately for each source address, destination address, user or host. The alert engine checks new events
+and counted separately for each source address, destination address, user, host or log source (shown by its name). The alert engine checks new events
 every 10 seconds.
 
 | Built-in rule | Raises an alert for |
@@ -34,7 +34,7 @@ the real one. If SIEMLite can't tell which source is its own audit log for a mom
 count those events.
 
 While an alert is open or acknowledged, more matching events add to it instead of raising a new one. Once it's closed,
-the next match raises a new alert. Built-in rules can be edited or switched off but not deleted. The [log
+the next match raises a new alert. Closing an alert needs a note saying why, from the Alerts page, the API or an AI agent; alerts SIEMLite closes by itself carry the note "Closed automatically: ...". Built-in rules can be edited or switched off but not deleted. The [log
 generator](Test-Logs)'s attacks raise alerts too.
 
 ## Improbable travel
@@ -43,7 +43,7 @@ The built-in rule **Improbable travel** raises a High alert for a user when two 
 places too far apart to travel between in the time that passed. It is added when SIEMLite starts (once; your edits to it
 are kept), and appears in the rules list like the others.
 
-- It needs a GeoIP **City** database with coordinates (`-geoip-city`, see [GeoIP and ASN](GeoIP-and-ASN)). With a
+- It needs a GeoIP **City** database with coordinates: the one SIEMLite downloads by itself works (or your own, `-geoip-city`; see [GeoIP and ASN](GeoIP-and-ASN)). With a
   Country-only database, or no GeoIP, it stays quiet: sign-ins without coordinates are left out. Only events stored after
   GeoIP was switched on carry a location.
 - What counts as a successful sign-in is the rule's search, which you can edit. It starts as

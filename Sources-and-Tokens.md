@@ -15,6 +15,17 @@ with three options:
   shown as "Deleted source". SIEMLite asks again before it deletes, and refuses while an alert rule is scoped to the
   source (it names the rules; change them first).
 
+To replace a token without losing the source, choose **Manage** on its row, then **New token**. The old token stops
+working at once, so anything still sending with it gets a `401` until you give it the new one. The source keeps its name,
+parser and logs (and stays disabled if it was), and the new token is shown once, like the first. Use this when a token
+is lost or may have leaked. After replacing the Log generator's token, save the new one over `siemlite-loggen.token` or
+pass it with `-token`.
+
+The **Syslog** source has its own **Manage** button. It opens the list of IP addresses and networks allowed to send syslog to
+SIEMLite, one per line. Saving applies at once, with no restart, and a list saved there replaces the `-syslog-allow` flag;
+**Use default** goes back to loopback and private networks. Changes to the list are recorded in the audit log, and the
+[Security audit](Security-Audit) checks the list currently in force.
+
 The built-in sources can't be disabled or deleted. Each change is recorded in the audit log. From the command line:
 
 ```sh
