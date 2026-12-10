@@ -25,6 +25,12 @@ the same draft and asks the model to improve it.
 
 JSON can be pasted as it comes: pretty-printed objects, or an array of them, become one object per line.
 
+With the sample box empty, **Draft a parser** and **Suggest with AI** ask whether to pull sample lines from an existing
+source. Say yes and choose one of the sources with recent lines: SIEMLite fills the box with up to 20 of its newest lines,
+one of each kind of message where it can (so a rare line isn't crowded out by a common one), and runs the button you
+chose. Lines come from the last week's events that still have their original line, which is kept for 24 hours after it
+arrives unless **Keep original lines** on the System page says otherwise.
+
 - **Text with a fixed layout**: write one line out with `{name}` where values change, e.g.
   `{src_ip} - {user} [{time}] "{method} {path} {protocol}" {status}`. Spaces match any run of spaces, `{}` skips text,
   and `{name:regex}` sets exactly what to match (`{status:\d+}`).
