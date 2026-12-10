@@ -45,5 +45,15 @@ reports) it is underlined.
 - **Hover** for its location, network and threat lists. When there is no location, the card says why: GeoIP isn't set up, the IP isn't in the database, or it was stored before location data was on.
 - **Click** to search SIEMLite for it (`ip=<address>`, source or destination). Ctrl/Cmd-click opens the search in a new tab.
 - **Right-click** it, or press the ContextMenu key or Shift+F10 on it, for a small menu: **TALOS Lookup** (opens
-  Cisco Talos in a new tab; nothing is sent to Talos until you choose it) and, for admins, **Add to list**, which adds
+  Cisco Talos in a new tab; nothing is sent to Talos until you choose it), **Report** and, for admins, **Add to list**, which adds
   the address to one of your [friendly lists](Threat-Intel) (with an optional note) from a dialog.
+- **Report** opens the IP Report page (it isn't in the sidebar; **Back** returns you). For the last number of minutes, hours or days
+  you choose (24 hours to start, up to 90 days) it shows a line graph of how often the address appears in the logs, a pie chart of
+  its events by source and a bar chart of them by severity. It counts the address as source or destination, and only in the sources
+  you may see. The API is `GET /api/v1/ip-report` (see the [API reference](API-Reference)).
+- **Plain text.** An IPv4 address that is only text, such as in an event's message, its raw JSON or an alert's details, has the same
+  hover tip and right-click menu, though it isn't underlined and clicking it doesn't search. Right-clicking a selected address uses
+  the selection, so an IPv6 address works too. The tip for these asks `GET /api/v1/ip/{address}` for the location, network and
+  threat lists; it reads no events.
+- **On a touch screen**, where there's no right-click, tap an address (underlined or plain text) to open the menu, with **Search
+  events** added at the top for the search a click would do.

@@ -1,7 +1,7 @@
 # Audit log
 
 SIEMLite records what people do in it as events from the built-in **INTERNAL** source: sign-ins, failed and blocked
-sign-ins, sign-outs, changes to users, sources, parsers and rules, alerts acknowledged or closed (a closed alert's note is in the entry), and backups created, downloaded, uploaded, restored or deleted. Command-line changes are recorded too, as "command line
+sign-ins, sign-outs, changes to users, sources, parsers and rules, alerts acknowledged or closed (a closed alert's note is in the entry) and alerts explained by a model (`alert.explain`), and backups created, downloaded, uploaded, restored or deleted. Command-line changes are recorded too, as "command line
 (user)". Each event names who did it and from which address, and has an `action` field such as `signin.failed` or
 `user.delete`. Search for them in the Database by choosing the INTERNAL source, or with a search like `"sign-in failed"`.
 Changes to the syslog allowlist are recorded too. They are kept, and removed by retention, like any other events.

@@ -14,13 +14,14 @@ This wiki is the full documentation. The [README](https://github.com/justwaters/
 ## Using SIEMLite
 
 - [Sources and tokens](Sources-and-Tokens): who is sending, and how to disable or delete them.
-- [Parsers](Parsers): teach SIEMLite how to read a source's lines, with optional AI help on this server or in the cloud ([AI Parsers](Parsers#ai-parsers)).
+- [Parsers](Parsers): teach SIEMLite how to read a source's lines, with optional AI help on this server or in the cloud ([Suggest with AI](Parsers#suggest-with-ai)).
 - [Search](Search): query syntax and what is searchable.
 - [Alerts](Alerts) and the [Audit log](Audit-Log).
 - [GeoIP and ASN](GeoIP-and-ASN) and [Threat intel](Threat-Intel): event enrichment.
 - [Users and security](Users-and-Security).
 - [Integrations](Integrations): the services SIEMLite connects to.
-- [AI agents (MCP)](AI-Agents-MCP): let Claude Code, the Gemini CLI, OpenCode and other AI agents search logs and manage alerts, sources and parsers.
+- [Agents](Agents): the models that do work for SIEMLite (drafting parsers, suggesting and explaining alerts), on this server or in the cloud, with budgets and scrambling.
+- [Agent access (MCP)](AI-Agents-MCP): let Claude Code, the Gemini CLI, OpenCode and other AI agents search logs and manage alerts, sources and parsers.
 - [Security audit](Security-Audit): checks SIEMLite and the server it runs on, with the fix for each finding.
 - [Sign in with Microsoft](Sign-In-With-Microsoft): let an Entra group sign in with their work accounts.
 - [Slack and Teams](Slack-and-Teams): send alerts to a channel.

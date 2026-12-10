@@ -24,8 +24,8 @@ by spaces.
 | `-geoip-asn` | | Your own MaxMind or DB-IP ASN `.mmdb`; optional, as above |
 | `-intel-feed` | | Threat intel feed as `name=https://url`; repeat for several |
 | `-intel-refresh` | `6h` | How often to re-download feeds |
-| `-ai-url` | | Ollama server for [AI Parsers](Parsers#ai-parsers), e.g. `http://ollama:11434`: turns it on with this server until the Integrations page saves its own settings |
-| `-ai-model` | `qwen2.5-coder:3b` | Ollama model for AI Parsers, with `-ai-url` |
+| `-ai-url` | | Ollama server for the starting [worker](Agents#workers), e.g. `http://ollama:11434`: a worker on this server does every task until the Agents page saves its own settings |
+| `-ai-model` | `qwen2.5-coder:3b` | Ollama model for that worker, with `-ai-url` |
 | `-backup-dir` | `<db dir>/backups` | Folder for database backups |
 | `-update-check` | `true` | Check GitHub for new releases and offer updates on the System page |
 

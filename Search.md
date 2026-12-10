@@ -7,6 +7,13 @@ The search API uses the same browser session (an `HttpOnly` cookie), so it is me
 `q` uses [FTS5 query syntax](https://www.sqlite.org/fts5.html#full_text_query_syntax): `failed AND ssh`,
 `"invalid user"`, `admin*`.
 
+The search box completes as you type, in the Database and on the Dashboard: the start of a field name (`so`) offers `source=`, and after
+the equals sign (`source=`) it offers values, five at most. Move through them with the arrow keys; Enter or Tab takes the chosen one, Escape
+closes the list, and with nothing chosen Enter searches and Tab moves on as usual. Sources come from the sources you may
+see; addresses, users, hosts, programs and countries come from the last 14 days of events in those same sources, so a user limited to some
+sources is never offered a value found only in others. Values are offered for `source`, `ip`, `src_ip`, `dst_ip`, `user`, `host`, `program`,
+`country`, `severity` and `threat`. The API behind it is `GET /api/v1/suggest`.
+
 Beside the words, `q` takes **field terms**, written `field=value`. A comma means "any of these", a space between terms
 means all of them apply, and quotes hold a value with spaces:
 

@@ -37,6 +37,23 @@ While an alert is open or acknowledged, more matching events add to it instead o
 the next match raises a new alert. Closing an alert needs a note saying why, from the Alerts page, the API or an AI agent; alerts SIEMLite closes by itself carry the note "Closed automatically: ...". Built-in rules can be edited or switched off but not deleted. The [log
 generator](Test-Logs)'s attacks raise alerts too.
 
+## Working an alert
+
+The Alerts page lists alerts by title. Click a row to open the alert in a popup:
+
+- Its description, severity, status, how many events and when it first and last saw one, and the rule that raised it.
+- A **Handling** section: who acknowledged, closed or reopened the alert, when, and why, newest first.
+- Buttons to **View events** (the events behind the alert, in the Database), **Acknowledge** while you look into it, **Close alert**,
+  and **Reopen** a closed one. Acknowledging can carry a reason, but it is optional. Closing needs one. Everything done to an alert
+  is kept with it and in the [audit log](Audit-Log).
+- **Explain this alert**, when the Alert explainer task is set up on the [Agents](Agents#tasks) page. A model reads the alert,
+  its rule and up to 20 of its newest events, and writes what happened, why the rule fired and what to check first. The
+  explanation is kept with the alert and shown to everyone who opens it, with the model, who asked and when; **Explain again**
+  replaces it. It never changes the alert. Asking is recorded in the audit log (`alert.explain`).
+
+The same things are in the API (`GET /api/v1/alerts/{id}`, `PATCH /api/v1/alerts/{id}` and `POST /api/v1/alerts/{id}/explain`; see the
+[API reference](API-Reference)).
+
 ## Improbable travel
 
 The built-in rule **Improbable travel** raises a High alert for a user when two of their successful sign-ins came from

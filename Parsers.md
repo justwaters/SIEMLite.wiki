@@ -20,7 +20,7 @@ outcome or status field decides it, by keywords: `breach`, `attack` and `malware
 `password`, `role`, `permission`, `reject`, `lock`, `block` and `alert` medium; `error`, `fail` and `invalid` low; the rest
 informational. A value with several keywords gets the most severe one's level. For HTTP status codes, 5xx is medium and 4xx
 low. When you choose a severity from a field's value, **Reset** next to **Add rule** puts these keyword rules back. Free text gets a pattern that matches every sample. Check the
-preview and the field mapping, adjust anything, and save. With [AI Parsers](Parsers#ai-parsers) on, **Suggest with AI** starts from
+preview and the field mapping, adjust anything, and save. With [Parser drafting](Agents#tasks) given a worker, **Suggest with AI** starts from
 the same draft and asks the model to improve it.
 
 JSON can be pasted as it comes: pretty-printed objects, or an array of them, become one object per line.
@@ -38,66 +38,24 @@ JSON can be pasted as it comes: pretty-printed objects, or an array of them, bec
 - **Upload and export** parsers as small JSON files to share them or keep them in version control.
 - A line that doesn't match its source's parser is still stored, parsed as Automatic would, with a `parse_error` field.
 
-## AI Parsers
+## Suggest with AI
 
-With the **AI Parsers** integration on, the parser editor gets a **Suggest a parser** button. SIEMLite removes syslog
-headers and recognises JSON and key=value lines itself, drafts a pattern that matches every sample line, and asks the
-model to name the fields and pick severity and category. It keeps the model's answer only when it still reads every
-sample line.
+When the **Parser drafting** task on the [Agents](Agents) page has a worker, the parser editor gets a **Suggest with AI** button.
+SIEMLite removes syslog headers and recognises JSON and key=value lines itself, drafts a pattern that matches every sample
+line, and asks the model to name the fields and pick severity and category. It keeps the model's answer only when it still
+reads every sample line.
 
-Set it up on the **Integrations** page, choosing where the model runs:
+The model runs on this server (with [Ollama](https://ollama.com)) or in the cloud, as set on the worker. The sample lines you
+ask about are sent to a cloud service, so a worker in the cloud scrambles them first (see [Masking](Agents#masking)): IP, email
+and MAC addresses and host names are replaced before sending, the stand-ins keep the lines' shape, and the answer is changed
+back, so the parser fits the real lines. Every dotted name counts as a host name, including file and field names such as
+`index.html` or `actor.ip`, so nothing slips through on an unusual domain; this can make field mapping for JSON with dotted
+field names less precise. Before anything is sent, SIEMLite checks the exact text: if an address, or part of one, is still
+there, nothing is sent and you are asked to remove it from the samples or use a model on this server.
 
-- **On this server**, with [Ollama](https://ollama.com). Nothing leaves your network. Choose a model size: the card shows
-  this server's CPU cores and memory, recommends the largest model that will answer in reasonable time on them, and marks
-  models that are too big. The chosen model downloads in the background (1 to 9 GB, once), with its progress on the card.
-  With Docker, start Ollama by adding `ai` to `COMPOSE_PROFILES` in `.env` and running `docker compose up -d`; its address is
-  `http://ollama:11434`. Without Docker, run Ollama yourself (`http://localhost:11434`). On a CPU, the medium model
-  (`qwen2.5-coder:3b`) takes about 10-40 seconds per suggestion. Any Ollama model that can answer in a JSON shape can be used.
-- **In the cloud**, with your API key for one of these services:
-  - [OpenRouter](https://openrouter.ai) (keys at [openrouter.ai/keys](https://openrouter.ai/keys)): hundreds of models from many
-    companies, with prices shown. SIEMLite asks OpenRouter to use only companies that don't keep or train on what they're sent. Free models usually run only on companies that do, so
-    they are refused; turn on **Allow free models** (off by default) to use a free model (an ID ending `:free`) anyway. It
-    applies to free models only, and the lines are still masked unless you turn that off.
-  - [Anthropic](https://www.anthropic.com) (keys at [console.anthropic.com](https://console.anthropic.com/settings/keys)): Claude.
-  - [Google Gemini](https://ai.google.dev) (keys at [aistudio.google.com](https://aistudio.google.com/apikey)). With a free key,
-    Google may use what is sent to improve its products; a key on a paid (billing) project doesn't.
-  - [OpenAI](https://platform.openai.com) (keys at [platform.openai.com](https://platform.openai.com/api-keys)).
-  - [NVIDIA](https://build.nvidia.com) (keys at [build.nvidia.com](https://build.nvidia.com/settings/api-keys)): NVIDIA's hosted
-    open models, such as Llama and Nemotron.
-
-  Choose the service and a model: the card reads the service's own model list with your key and recommends small, fast and
-  inexpensive ones. Each service keeps its own key and model, so you can switch between them without entering them again.
-  The sample lines you ask about are sent to the service, so:
-  - IP, email and MAC addresses and host names are replaced before sending (on unless you turn it off). Every dotted name
-    counts as a host name, including file and field names such as `index.html` or `actor.ip`, so nothing slips through on an
-    unusual domain; this can make field mapping for JSON with dotted field names less precise. The stand-ins keep the lines'
-    shape, and the answer is changed back, so the parser fits the real lines. Other text, such as user names, is sent as written.
-  - Before anything is sent, SIEMLite checks the exact text: if an address, or part of one, is still there, nothing is sent
-    and you are asked to remove it from the samples or use a model on this server.
-  - The keys are encrypted like the [email](Email) password and never shown again.
-
-Turning the integration off hides the button; its settings are kept. Asking for a suggestion is recorded in the
-[audit log](Audit-Log) (`parser.suggest`), and so are changes to the settings (`system.ai.save`). Before v0.19 this was
-set with `SIEMLITE_AI_URL`; that still works, as the starting settings, until the page saves its own.
-
-## AI Alerts
-
-The **AI Alerts** integration suggests alert rules. Every so often (every hour, 6 hours or day, as you choose) it gives a model a
-summary of the logs from the last hour, 6 hours, day or week, together with the rules you already have, and asks what is worth
-catching that they don't. The summary is counts (by severity, program, host, user and address) and the commonest kinds of message
-with one example each; SIEMLite's own audit events are left out. The model's answers are kept only if they hold up: the search
-must run, find events in the logs it read, and not repeat an existing or earlier rule, and at most 5 are kept per look.
-
-Proposals wait on the card, with the rule in plain words, why the model suggested it and how many events its search matched.
-**Accept and turn on** makes an ordinary rule (checked like one made by hand, and editable on the Alerts page); **Dismiss** keeps
-it from being proposed again. **Nothing is raised, closed or changed by the model**: a proposal does nothing until a person
-accepts it. Past 25 waiting proposals it stops looking until some are decided.
-
-It uses the model chosen on the **AI Parsers** card, on this server or in the cloud, with the same masking of addresses and
-host names; set that up first, then switch AI Alerts on (it is off until you do). **Look now** runs a look at once. Every look is
-recorded in the audit log: which model, how many events, how many rules it proposed, and whether a summary left this server.
-Log lines are written by whatever sent them, so the prompt tells the model to treat the summary as data and never follow
-anything written in it; since a person reviews each proposal, the worst a planted line can do is suggest a rule.
+Workers, services and keys are set up on the [Agents](Agents#workers) page. Turning the task off hides the button; its
+settings are kept. Asking for a suggestion is recorded in the [audit log](Audit-Log) (`parser.suggest`) and in the task's
+**Recent runs**. Alert suggestions, the other AI task that used to be described here, is under [Agents](Agents#tasks).
 
 ## Automatic parsing
 

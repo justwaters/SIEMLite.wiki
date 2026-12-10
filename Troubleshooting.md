@@ -109,16 +109,20 @@ The sign-in page shows a short reason, and the server log has the detail.
 
 See [Sign in with Microsoft](Sign-In-With-Microsoft).
 
-## AI Parsers doesn't suggest anything
+## AI doesn't suggest or explain anything
 
-- **No Suggest a parser button**: AI Parsers is off or not set up. An admin sets it up on the **Integrations** page.
-- **"The AI model is still downloading or Ollama isn't reachable"**: the AI Parsers card shows the download's progress, or why
-  Ollama can't be reached. With Docker, Ollama runs only with `ai` in `COMPOSE_PROFILES` in `.env` (then `docker compose up -d`),
-  and its address is `http://ollama:11434`.
+- **No Suggest with AI button**: the Parser drafting task is off or has no worker. An admin sets it up on the **Agents** page
+  (**Tasks** tab). **Explain this alert** needs the Alert explainer task turned on there; it starts off after an upgrade.
+- **"The AI model is still downloading or Ollama isn't reachable"**: the worker on the **Workers** tab shows the download's
+  progress, or why Ollama can't be reached. With Docker, Ollama runs only with `ai` in `COMPOSE_PROFILES` in `.env` (then
+  `docker compose up -d`), and its address is `http://ollama:11434`.
+- **A task says it is paused**: a [budget](Agents#budget) is used up. It resumes when the period resets or the budget is
+  raised. A dollar budget on a model with no price says it can't count it: add a price under **Prices** or use a token budget.
 - **"Some addresses in these lines couldn't be hidden, so nothing was sent to the cloud"**: SIEMLite checks the exact text before
-  sending it to OpenRouter and found an address, or part of one, still in it. Remove those lines from the samples, or use a
-  model on this server.
-- **"OpenRouter refused the API key"** or **"out of credit"**: check the key and the account at [openrouter.ai](https://openrouter.ai).
+  sending it to a cloud service and found an address, or part of one, still in it. Remove those lines from the samples, or use
+  a worker on this server.
+- **"<service> refused the API key"** or **"out of credit"**: check the key (under **Services** on the Workers tab) and the
+  account with the service, for example at [openrouter.ai](https://openrouter.ai).
 - **Suggestions for JSON with dotted field names are vague in the cloud**: dotted names are replaced before sending, field names
   included. A model on this server sees them as they are.
 
