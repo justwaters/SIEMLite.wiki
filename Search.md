@@ -28,6 +28,7 @@ means all of them apply, and quotes hold a value with spaces:
 | `severity=high,critical` | the severity is (1-6, or info, low, medium, high, critical, fatal) |
 | `category=3` · `country=NL,DE` · `asn=AS15169` | the category, a country on either address, or an autonomous system on either address |
 | `threat=true` | it matched a threat intel list |
+| `cve=true` · `cve=CVE-2021-44228` | it shows an attempt on a [known exploited vulnerability](CVE-List), any or one of those |
 | `action=login` | a field the parser picked out, named `action`, has that value (or, for a list, has it among its items) |
 
 So `failed src_ip=192.168.48.20,192.168.48.21 severity=high` finds the failed events from either address that are rated

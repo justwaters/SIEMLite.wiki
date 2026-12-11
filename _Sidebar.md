@@ -14,6 +14,7 @@
 - [Audit log](Audit-Log)
 - [GeoIP and ASN](GeoIP-and-ASN)
 - [Threat intel](Threat-Intel)
+- [Known exploited vulnerabilities](CVE-List)
 - [Users and security](Users-and-Security)
 - [Integrations](Integrations)
 - [Agents](Agents)

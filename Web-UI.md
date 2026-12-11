@@ -19,7 +19,8 @@ Sign in at your SIEMLite address. Admins see every page; standard users see the 
   Users limited to some sources don't see alerts, since a rule looks at every source.
 - **Users** (admins): add people, set their role, limit what they can see, change passwords, and keep the built-in admin account to the server itself.
 - **Sources** (admins): add sources (each gets an access token and ready-to-paste code), see when each source last sent logs, choose how each source's lines are read (Automatic, None or a parser), add logs by hand, and enable, disable or delete a token (Manage).
-- **Intel** (admins): the threat feeds to download and your friendly address lists. See [Threat intel](Threat-Intel).
+- **Intel** (admins): the threat feeds to download, your friendly address lists, and the CVE List of known exploited
+  vulnerabilities. See [Threat intel](Threat-Intel) and [Known exploited vulnerabilities](CVE-List).
 - **Parsers** (admins): build, upload, export and edit parsers.
 - **Reports** (admins): a summary of a period (events, threats, alerts) that you preview on the page, download as a PDF, or schedule to be emailed. See [Reports](Reports).
 - **Agents** (admins): the models that do work for SIEMLite (workers), the tasks they do (parser drafting, alert suggestions, explaining alerts), and budgets and scrambling. See [Agents](Agents).

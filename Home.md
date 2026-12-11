@@ -17,7 +17,7 @@ This wiki is the full documentation. The [README](https://github.com/justwaters/
 - [Parsers](Parsers): teach SIEMLite how to read a source's lines, with optional AI help on this server or in the cloud ([Suggest with AI](Parsers#suggest-with-ai)).
 - [Search](Search): query syntax and what is searchable.
 - [Alerts](Alerts) and the [Audit log](Audit-Log).
-- [GeoIP and ASN](GeoIP-and-ASN) and [Threat intel](Threat-Intel): event enrichment.
+- [GeoIP and ASN](GeoIP-and-ASN), [Threat intel](Threat-Intel) and [Known exploited vulnerabilities](CVE-List): event enrichment.
 - [Users and security](Users-and-Security).
 - [Integrations](Integrations): the services SIEMLite connects to.
 - [Agents](Agents): the models that do work for SIEMLite (drafting parsers, suggesting and explaining alerts), on this server or in the cloud, with budgets and scrambling.

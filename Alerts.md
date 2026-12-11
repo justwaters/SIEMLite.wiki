@@ -13,6 +13,7 @@ every 10 seconds.
 | Failed sign-ins to SIEMLite | 5 failed sign-ins to SIEMLite itself from one address within 15 minutes (the audit events with `action=signin.failed`) |
 | Mass ingestion of late logs | 50 or more events more than 30 days old arriving from one source at once (High; the audit events with `action=ingest.late`; see [Keeping events](Backups-and-Updates#keeping-events)) |
 | Improbable travel | the same user signing in from two places too far apart for the time between them (High; see [Improbable travel](Alerts#improbable-travel)) |
+| Exploit attempt on a known exploited vulnerability | any event showing an attempt on a vulnerability in CISA's catalog, per source address (High; `cve=true`; see [Known exploited vulnerabilities](CVE-List)) |
 
 A rule can instead watch **how much one source sends**: choose "A source sends more than a number of events" or "fewer than a
 number of events" when you make a rule, then the source, the number and the time window ("fewer than 1 event in 15 minutes" is
